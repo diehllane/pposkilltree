@@ -2401,7 +2401,7 @@
    "cost": 2,
    "effect": "-20% service prices and ferry fares. -10% money from wild and trainer battles.",
    "levelReq": 30,
-   "pathCost": 7,
+   "pathCost": 5,
    "x": 43.8,
    "y": 106.0,
    "id": "fortune-18",
@@ -5738,12 +5738,20 @@
    "collector-10"
   ],
   [
+   "bridge-07",
+   "hunter-07"
+  ],
+  [
    "bridge-08",
    "trainer-11"
   ],
   [
    "bridge-09",
    "prospector-05"
+  ],
+  [
+   "bridge-10",
+   "fortune-10"
   ],
   [
    "bridge-10",
@@ -5986,6 +5994,10 @@
    "fortune-12"
   ],
   [
+   "fortune-09",
+   "fortune-18"
+  ],
+  [
    "fortune-10",
    "fortune-14"
   ],
@@ -6016,6 +6028,10 @@
   [
    "fortune-17",
    "fortune-30"
+  ],
+  [
+   "fortune-19",
+   "fortune-20"
   ],
   [
    "fortune-19",

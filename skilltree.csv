@@ -59,10 +59,10 @@ bridge-03,Trade Routes,Bridge,node,2,4,,-10% ferry fares; -3% Pokemart prices,ex
 bridge-04,Stalker,Bridge,node,2,5,,+2% elite chance; +1% encounter rates,hunter-11 seeker-06,-27.0,-83.7
 bridge-05,Naturalist,Bridge,node,2,5,,+1% encounter rates; Adds 1% to the hidden ability chance of wild Pokemon (30% base),collector-07 seeker-09,26.0,-79.1
 bridge-06,Tide Pools,Bridge,node,2,5,,+2% encounter rates while fishing; Adds 1% to the hidden ability chance of wild Pokemon (30% base),angler-06 collector-10,73.1,-53.7
-bridge-07,Prize Fighter,Bridge,node,2,5,,2% chance for double PvP Tokens from matches; +2% Hunter Tokens from contracts,battler-07,-66.3,-51.6
+bridge-07,Prize Fighter,Bridge,node,2,5,,2% chance for double PvP Tokens from matches; +2% Hunter Tokens from contracts,battler-07 hunter-07,-66.3,-51.6
 bridge-08,Sparring Partner,Bridge,node,2,5,,+5% money from gym leaders and the Elite Four; 2% chance for double Tower Tokens,battler-05 trainer-11,-87.2,-3.2
 bridge-09,Riverbed,Bridge,node,2,5,,+3% fishing exp; +3% mining exp,angler-10 prospector-05,88.1,-0.7
-bridge-10,Gem Broker,Bridge,node,2,6,,+2% gem sell price; +1% money from wild battles,prospector-10,79.0,59.4
+bridge-10,Gem Broker,Bridge,node,2,6,,+2% gem sell price; +1% money from wild battles,fortune-10 prospector-10,79.0,59.4
 collector-01,Ball Handler,Collector,node,1,1,,+5% catch rate,collector-02 collector-03 collector-04 collector-05 collector-06 root,29.2,-40.5
 collector-02,Quick Exit,Collector,node,1,2,,"Running from wild Pokemon always works, unless you're trapped or the map doesn't allow it.",collector-01 collector-07,27.9,-65.3
 collector-03,Habitat Drops,Collector,node,1,2,,+1.5% drop chance on maps where you've caught every Pokemon that spawns there; +1.5% money from wild battles on maps where you've caught every Pokemon that spawns there,collector-01 collector-08,32.5,-58.2
@@ -115,8 +115,8 @@ fortune-05,Pokemart Prices,Fortune,node,1,2,,-3% Pokemart prices,fortune-01 fort
 fortune-06,Wild Money,Fortune,node,1,3,,+1% money from wild battles,fortune-02 fortune-07 fortune-10,60.6,50.4
 fortune-07,Big Spender,Fortune,node,1,3,,-33% Pay Day cooldown,fortune-03 fortune-06 fortune-08 fortune-11,52.1,60.2
 fortune-08,Drop Chance,Fortune,node,1,3,,+1% drop chance,fortune-04 fortune-07 fortune-12,42.2,66.4
-fortune-09,Haggler,Fortune,node,1,3,,-7% Pokemart prices; -10% gender change and storage box prices,fortune-05,31.1,73.0
-fortune-10,Wild Money,Fortune,node,1,4,,+1% money from wild battles,fortune-06 fortune-14,73.1,59.4
+fortune-09,Haggler,Fortune,node,1,3,,-7% Pokemart prices; -10% gender change and storage box prices,fortune-05 fortune-18,31.1,73.0
+fortune-10,Wild Money,Fortune,node,1,4,,+1% money from wild battles,bridge-10 fortune-06 fortune-14,73.1,59.4
 fortune-11,Bonus Round,Fortune,node,1,4,,+5 minutes of Pay Day,fortune-07,61.8,71.0
 fortune-12,Drop Chance,Fortune,node,1,4,,+1% drop chance,fortune-08 fortune-15,49.4,79.5
 fortune-13,Broker,Fortune,node,1,5,,Cancelling a Marketplace listing refunds its listing fee.,bridge-03 fortune-18,35.7,87.4
@@ -124,9 +124,9 @@ fortune-14,Wild Money,Fortune,node,1,5,,+1% money from wild battles,fortune-10 f
 fortune-15,Drop Chance,Fortune,node,1,5,,+1% drop chance,fortune-12 fortune-17,57.2,92.0
 fortune-16,Wild Money,Fortune,node,1,6,,+1% money from wild battles,fortune-14 fortune-17 fortune-29,95.8,78.9
 fortune-17,Drop Chance,Fortune,node,1,6,,+1% drop chance,fortune-15 fortune-16 fortune-30,65.1,105.0
-fortune-18,Frugal,Fortune,keystone,2,7,30,-20% service prices and ferry fares. -10% money from wild and trainer battles.,fortune-13,43.8,106.0
-fortune-19,Wild Money,Fortune,node,1,12,,+1% money from wild battles,fortune-27 fortune-31,165.2,136.4
-fortune-20,Drop Chance,Fortune,node,1,12,,+1% drop chance,fortune-28 fortune-32,112.2,182.2
+fortune-18,Frugal,Fortune,keystone,2,5,30,-20% service prices and ferry fares. -10% money from wild and trainer battles.,fortune-09 fortune-13,43.8,106.0
+fortune-19,Wild Money,Fortune,node,1,12,,+1% money from wild battles,fortune-20 fortune-27 fortune-31,165.2,136.4
+fortune-20,Drop Chance,Fortune,node,1,12,,+1% drop chance,fortune-19 fortune-28 fortune-32,112.2,182.2
 fortune-21,Wild Money,Fortune,node,1,8,,+1% money from wild battles,fortune-23 fortune-29 prospector-23,118.7,97.8
 fortune-22,Drop Chance,Fortune,node,1,8,,+1% drop chance,fortune-24 fortune-30,80.8,130.5
 fortune-23,Wild Money,Fortune,node,1,9,,+1% money from wild battles,fortune-21 fortune-25,130.5,107.6
@@ -154,7 +154,7 @@ hunter-03,Hunter Tokens,Hunter,node,1,2,,+3% Hunter Tokens from contracts,hunter
 hunter-04,Contract Fees,Hunter,node,1,2,,-15% contract cancel and block costs,hunter-01 hunter-09,-42.1,-60.1
 hunter-05,Elite Chance,Hunter,node,1,2,,+4% elite chance,hunter-01 hunter-10,-32.3,-58.2
 hunter-06,Group Battles,Hunter,node,1,2,,+20% group battle chance with the Hunter's Horn perk,hunter-01 hunter-11,-25.7,-61.4
-hunter-07,Hunting Exp,Hunter,node,1,3,,+3% hunting exp,hunter-02 hunter-08 hunter-12,-60.4,-53.6
+hunter-07,Hunting Exp,Hunter,node,1,3,,+3% hunting exp,bridge-07 hunter-02 hunter-08 hunter-12,-60.4,-53.6
 hunter-08,Hunter Tokens,Hunter,node,1,3,,+3% Hunter Tokens from contracts,hunter-03 hunter-07 hunter-13,-53.9,-60.1
 hunter-09,Negotiator,Hunter,node,1,3,,-35% contract cancel and block costs,hunter-04 hunter-13 hunter-15,-50.6,-71.2
 hunter-10,Elite Chance,Hunter,node,1,3,,+4% elite chance,hunter-05 hunter-14 hunter-16,-38.8,-71.2
