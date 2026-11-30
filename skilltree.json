@@ -1,18 +1,19 @@
 {
  "meta": {
-  "game": "PokeNexus (Godot beta, client 1.0.52)",
+  "game": "PokeNexus (Godot beta, client 1.0.53)",
   "source": "Read from in-game Trainer Tree tooltips at beta.poke-nexus.com",
-  "captured": "2026-11-10",
+  "captured": "2026-11-29",
   "notes": [
    "pathCost = cheapest total points from the start node, matches the in-game \"Path: N points\" readout",
    "levelReq is the trainer level shown on gated nodes; keystones need 30, Shiny Bond needs 50",
    "x/y are layout coordinates relative to the start node (screen units at default zoom, y down)",
-   "edges are undirected; 13 short cross-links (\"rungs\") join neighbouring lanes inside a branch",
-   "stats[].max is the cap for each bonus; capSource says whether it was confirmed in game or is just the sum of every node for that bonus",
-   "exclusiveGroups: only one keystone from each group can be held at a time (confirmed in game)",
+   "edges are undirected; some short cross-links join neighbouring lanes, and Bridge nodes join two neighbouring branches",
+   "stats[].max is the cap for each bonus; capSource says whether it was confirmed in game or is just the sum of every node for that bonus; max is null for bonuses only keystones give",
+   "exclusiveGroups: only one keystone from each group can be held at a time; read from each keystone's \"Can't be held with\" line in game",
    "Caps (stats[].max) limit regular nodes only. Keystone stats (keystone:true) are added after the cap and can take a bonus past its max (confirmed in game)",
    "Stats with condition:\"solo\" only apply while not in a party; the planner shows those totals separately",
-   "linkIndex is the bit position used in short share links; never reuse or renumber it, give new nodes the next free number"
+   "linkIndex is the bit position used in short share links; never reuse or renumber it, give new nodes the next free number",
+   "Bridge nodes (branch \"Bridge\") sit between two branches and combine one bonus from each"
   ]
  },
  "root": {
@@ -30,8 +31,8 @@
    "effect": "+3% fishing exp",
    "levelReq": null,
    "pathCost": 1,
-   "x": 48.0,
-   "y": -16.7,
+   "x": 47.5,
+   "y": -15.6,
    "id": "angler-01",
    "stats": [
     {
@@ -50,7 +51,7 @@
    "levelReq": null,
    "pathCost": 2,
    "x": 59.3,
-   "y": -28.2,
+   "y": -28.1,
    "id": "angler-02",
    "stats": [
     {
@@ -65,10 +66,10 @@
    "branch": "Angler",
    "type": "node",
    "cost": 1,
-   "effect": "-3% bite wait (every rod but the AFK Rod)",
+   "effect": "-3% bite wait (not the AFK Rod)",
    "levelReq": null,
    "pathCost": 2,
-   "x": 62.0,
+   "x": 61.9,
    "y": -21.5,
    "id": "angler-03",
    "stats": [
@@ -88,7 +89,7 @@
    "levelReq": null,
    "pathCost": 2,
    "x": 63.9,
-   "y": -14.6,
+   "y": -15.0,
    "id": "angler-04",
    "stats": [
     {
@@ -107,7 +108,7 @@
    "levelReq": null,
    "pathCost": 2,
    "x": 65.2,
-   "y": -7.4,
+   "y": -7.8,
    "id": "angler-05",
    "stats": [
     {
@@ -122,11 +123,11 @@
    "branch": "Angler",
    "type": "skill",
    "cost": 2,
-   "effect": "+15% fishing exp and -30% bite wait (every rod but the AFK Rod) for 10 minutes. Cooldown 45 min.",
+   "effect": "+15% fishing exp and -30% bite wait (not the AFK Rod) for 10 minutes. Cooldown 45 min.",
    "levelReq": null,
    "pathCost": 3,
-   "x": 60.7,
-   "y": -37.5,
+   "x": 60.6,
+   "y": -36.6,
    "id": "angler-06",
    "stats": [],
    "linkIndex": 5
@@ -155,11 +156,11 @@
    "branch": "Angler",
    "type": "node",
    "cost": 1,
-   "effect": "-3% bite wait (every rod but the AFK Rod)",
+   "effect": "-3% bite wait (not the AFK Rod)",
    "levelReq": null,
    "pathCost": 3,
-   "x": 76.4,
-   "y": -26.1,
+   "x": 76.3,
+   "y": -26.2,
    "id": "angler-08",
    "stats": [
     {
@@ -177,8 +178,8 @@
    "effect": "+2% encounter rates while fishing",
    "levelReq": null,
    "pathCost": 3,
-   "x": 78.9,
-   "y": -17.0,
+   "x": 79.0,
+   "y": -17.1,
    "id": "angler-09",
    "stats": [
     {
@@ -196,8 +197,8 @@
    "effect": "+2% Pokemon exp from Pokemon you fish up",
    "levelReq": null,
    "pathCost": 3,
-   "x": 79.8,
-   "y": -8.0,
+   "x": 80.3,
+   "y": -7.9,
    "id": "angler-10",
    "stats": [
     {
@@ -216,7 +217,7 @@
    "levelReq": null,
    "pathCost": 4,
    "x": 73.1,
-   "y": -45.9,
+   "y": -45.2,
    "id": "angler-11",
    "stats": [
     {
@@ -235,7 +236,7 @@
    "levelReq": null,
    "pathCost": 4,
    "x": 86.2,
-   "y": -41.5,
+   "y": -41.9,
    "id": "angler-12",
    "stats": [
     {
@@ -250,10 +251,10 @@
    "branch": "Angler",
    "type": "node",
    "cost": 1,
-   "effect": "-3% bite wait (every rod but the AFK Rod)",
+   "effect": "-3% bite wait (not the AFK Rod)",
    "levelReq": null,
    "pathCost": 4,
-   "x": 91.1,
+   "x": 90.7,
    "y": -30.8,
    "id": "angler-13",
    "stats": [
@@ -272,8 +273,8 @@
    "effect": "+4% encounter rates while fishing; +3% drop chance on Pokemon you fish up",
    "levelReq": null,
    "pathCost": 4,
-   "x": 93.8,
-   "y": -19.7,
+   "x": 93.3,
+   "y": -19.1,
    "id": "angler-14",
    "stats": [
     {
@@ -295,8 +296,8 @@
    "effect": "+2% Pokemon exp from Pokemon you fish up",
    "levelReq": null,
    "pathCost": 4,
-   "x": 95.1,
-   "y": -8.2,
+   "x": 95.3,
+   "y": -8.6,
    "id": "angler-15",
    "stats": [
     {
@@ -314,8 +315,8 @@
    "effect": "+3% fishing exp",
    "levelReq": null,
    "pathCost": 5,
-   "x": 100.3,
-   "y": -48.2,
+   "x": 99.9,
+   "y": -48.5,
    "id": "angler-16",
    "stats": [
     {
@@ -330,11 +331,11 @@
    "branch": "Angler",
    "type": "node",
    "cost": 1,
-   "effect": "-6% bite wait (every rod but the AFK Rod)",
+   "effect": "-6% bite wait (not the AFK Rod)",
    "levelReq": null,
    "pathCost": 5,
-   "x": 104.9,
-   "y": -35.7,
+   "x": 105.1,
+   "y": -34.8,
    "id": "angler-17",
    "stats": [
     {
@@ -352,8 +353,8 @@
    "effect": "+2% drop chance on Pokemon you fish up",
    "levelReq": null,
    "pathCost": 5,
-   "x": 108.9,
-   "y": -22.6,
+   "x": 108.4,
+   "y": -23.0,
    "id": "angler-18",
    "stats": [
     {
@@ -371,8 +372,8 @@
    "effect": "+4% Pokemon exp from Pokemon you fish up",
    "levelReq": null,
    "pathCost": 5,
-   "x": 110.2,
-   "y": -8.9,
+   "x": 110.4,
+   "y": -8.6,
    "id": "angler-19",
    "stats": [
     {
@@ -390,8 +391,8 @@
    "effect": "+3% fishing exp",
    "levelReq": null,
    "pathCost": 6,
-   "x": 114.1,
-   "y": -54.1,
+   "x": 113.6,
+   "y": -54.4,
    "id": "angler-20",
    "stats": [
     {
@@ -409,7 +410,7 @@
    "effect": "+2% drop chance on Pokemon you fish up",
    "levelReq": null,
    "pathCost": 6,
-   "x": 123.3,
+   "x": 122.8,
    "y": -25.6,
    "id": "angler-21",
    "stats": [
@@ -428,8 +429,8 @@
    "effect": "+3% fishing exp",
    "levelReq": null,
    "pathCost": 7,
-   "x": 127.2,
-   "y": -60.7,
+   "x": 127.4,
+   "y": -60.9,
    "id": "angler-22",
    "stats": [
     {
@@ -447,8 +448,8 @@
    "effect": "+3% drop chance on Pokemon you fish up",
    "levelReq": null,
    "pathCost": 7,
-   "x": 137.7,
-   "y": -28.2,
+   "x": 137.8,
+   "y": -27.6,
    "id": "angler-23",
    "stats": [
     {
@@ -466,8 +467,8 @@
    "effect": "+6% fishing exp",
    "levelReq": null,
    "pathCost": 8,
-   "x": 141.0,
-   "y": -67.2,
+   "x": 141.1,
+   "y": -66.8,
    "id": "angler-24",
    "stats": [
     {
@@ -482,11 +483,11 @@
    "branch": "Angler",
    "type": "node",
    "cost": 1,
-   "effect": "+3% fishing exp; -5% bite wait (every rod but the AFK Rod)",
+   "effect": "+3% fishing exp; -5% bite wait (not the AFK Rod)",
    "levelReq": null,
    "pathCost": 9,
-   "x": 154.8,
-   "y": -73.1,
+   "x": 154.2,
+   "y": -72.7,
    "id": "angler-25",
    "stats": [
     {
@@ -505,16 +506,16 @@
    "branch": "Angler",
    "type": "keystone",
    "cost": 3,
-   "effect": "-20% bite wait on the AFK Rod. +15% bite wait on every other rod.",
+   "effect": "-20% bite wait on the AFK Rod. -10% drop chance on Pokemon you fish up.",
    "levelReq": 30,
    "pathCost": 12,
-   "x": 174.4,
-   "y": -82.0,
+   "x": 173.5,
+   "y": -82.8,
    "id": "angler-26",
    "stats": [
     {
-     "key": "bite-wait-reduction-not-afk-rod",
-     "value": -15,
+     "key": "drop-chance-on-fished-pokemon",
+     "value": -10,
      "keystone": true
     }
    ],
@@ -528,8 +529,8 @@
    "effect": "2% chance for double Tower Tokens; 2% chance for double PvP Tokens from matches",
    "levelReq": null,
    "pathCost": 1,
-   "x": -47.7,
-   "y": -16.5,
+   "x": -48.0,
+   "y": -15.6,
    "id": "battler-01",
    "stats": [
     {
@@ -551,8 +552,8 @@
    "effect": "3% chance for double Tower Tokens",
    "levelReq": null,
    "pathCost": 2,
-   "x": -64.9,
-   "y": -7.2,
+   "x": -65.0,
+   "y": -7.8,
    "id": "battler-02",
    "stats": [
     {
@@ -570,8 +571,8 @@
    "effect": "3% chance for double PvP Tokens from matches",
    "levelReq": null,
    "pathCost": 2,
-   "x": -62.0,
-   "y": -21.6,
+   "x": -61.7,
+   "y": -21.5,
    "id": "battler-03",
    "stats": [
     {
@@ -589,8 +590,8 @@
    "effect": "+5% world boss money",
    "levelReq": null,
    "pathCost": 2,
-   "x": -56.2,
-   "y": -34.2,
+   "x": -55.8,
+   "y": -34.6,
    "id": "battler-04",
    "stats": [
     {
@@ -608,8 +609,8 @@
    "effect": "3% chance for double Tower Tokens",
    "levelReq": null,
    "pathCost": 3,
-   "x": -79.8,
-   "y": -7.9,
+   "x": -80.0,
+   "y": -7.8,
    "id": "battler-05",
    "stats": [
     {
@@ -628,7 +629,7 @@
    "levelReq": null,
    "pathCost": 3,
    "x": -76.1,
-   "y": -25.7,
+   "y": -26.1,
    "id": "battler-06",
    "stats": [
     {
@@ -646,8 +647,8 @@
    "effect": "+5% world boss money",
    "levelReq": null,
    "pathCost": 3,
-   "x": -68.9,
-   "y": -42.6,
+   "x": -68.2,
+   "y": -43.1,
    "id": "battler-07",
    "stats": [
     {
@@ -665,8 +666,8 @@
    "effect": "3% chance for double Tower Tokens",
    "levelReq": null,
    "pathCost": 4,
-   "x": -94.9,
-   "y": -7.9,
+   "x": -95.1,
+   "y": -8.4,
    "id": "battler-08",
    "stats": [
     {
@@ -685,7 +686,7 @@
    "levelReq": null,
    "pathCost": 4,
    "x": -90.5,
-   "y": -30.5,
+   "y": -30.7,
    "id": "battler-09",
    "stats": [
     {
@@ -704,7 +705,7 @@
    "levelReq": null,
    "pathCost": 4,
    "x": -80.7,
-   "y": -51.1,
+   "y": -51.0,
    "id": "battler-10",
    "stats": [
     {
@@ -727,7 +728,7 @@
    "levelReq": null,
    "pathCost": 5,
    "x": -104.9,
-   "y": -35.2,
+   "y": -35.9,
    "id": "battler-11",
    "stats": [
     {
@@ -745,8 +746,8 @@
    "effect": "4% chance for double Tower Tokens",
    "levelReq": null,
    "pathCost": 6,
-   "x": -110.0,
-   "y": -8.5,
+   "x": -109.4,
+   "y": -8.4,
    "id": "battler-12",
    "stats": [
     {
@@ -764,8 +765,8 @@
    "effect": "6% chance for double PvP Tokens from matches",
    "levelReq": null,
    "pathCost": 6,
-   "x": -119.3,
-   "y": -40.0,
+   "x": -118.6,
+   "y": -39.2,
    "id": "battler-13",
    "stats": [
     {
@@ -783,8 +784,8 @@
    "effect": "+30% chance for double Tower Tokens. Losing a run started with Iron Will sends you back to floor 0 instead of floor 100.",
    "levelReq": 30,
    "pathCost": 9,
-   "x": -132.8,
-   "y": -9.8,
+   "x": -130.7,
+   "y": -10.7,
    "id": "battler-14",
    "stats": [
     {
@@ -803,8 +804,8 @@
    "effect": "+20% chance for double Tower Tokens on floors you clear with no legendary or mythical Pokemon in your team. Ultra Beasts are fine.",
    "levelReq": 30,
    "pathCost": 9,
-   "x": -129.5,
-   "y": -31.8,
+   "x": -132.0,
+   "y": -31.7,
    "id": "battler-15",
    "stats": [],
    "linkIndex": 40
@@ -817,8 +818,8 @@
    "effect": "+50% chance for double PvP Tokens from wins. Losses pay no PvP Tokens.",
    "levelReq": 30,
    "pathCost": 9,
-   "x": -139.1,
-   "y": -45.2,
+   "x": -139.2,
+   "y": -46.7,
    "id": "battler-16",
    "stats": [],
    "linkIndex": 41
@@ -831,8 +832,8 @@
    "effect": "3% chance to keep an IV Powder or Everstone when breeding",
    "levelReq": null,
    "pathCost": 1,
-   "x": -29.4,
-   "y": 39.2,
+   "x": -29.0,
+   "y": 40.0,
    "id": "breeder-01",
    "stats": [
     {
@@ -850,7 +851,7 @@
    "effect": "3% chance to keep an IV Powder or Everstone when breeding",
    "levelReq": null,
    "pathCost": 2,
-   "x": -25.9,
+   "x": -25.7,
    "y": 58.3,
    "id": "breeder-02",
    "stats": [
@@ -869,8 +870,8 @@
    "effect": "Heals your party and gives +20% drop chance for 10 minutes. Cooldown 1 h.",
    "levelReq": null,
    "pathCost": 2,
-   "x": -48.7,
-   "y": 41.9,
+   "x": -48.6,
+   "y": 42.6,
    "id": "breeder-03",
    "stats": [],
    "linkIndex": 44
@@ -883,8 +884,8 @@
    "effect": "3% chance to keep an IV Powder or Everstone when breeding",
    "levelReq": null,
    "pathCost": 3,
-   "x": -30.7,
-   "y": 72.6,
+   "x": -31.1,
+   "y": 72.3,
    "id": "breeder-04",
    "stats": [
     {
@@ -902,8 +903,8 @@
    "effect": "-10% Picnic cooldown",
    "levelReq": null,
    "pathCost": 3,
-   "x": -60.8,
-   "y": 51.1,
+   "x": -60.4,
+   "y": 50.4,
    "id": "breeder-05",
    "stats": [
     {
@@ -921,8 +922,8 @@
    "effect": "-25% Picnic cooldown",
    "levelReq": null,
    "pathCost": 4,
-   "x": -72.8,
-   "y": 59.7,
+   "x": -73.5,
+   "y": 60.2,
    "id": "breeder-06",
    "stats": [
     {
@@ -940,8 +941,8 @@
    "effect": "10% chance per bred IV to roll twice and keep the higher",
    "levelReq": null,
    "pathCost": 5,
-   "x": -35.5,
-   "y": 86.6,
+   "x": -35.6,
+   "y": 87.4,
    "id": "breeder-07",
    "stats": [
     {
@@ -956,11 +957,11 @@
    "branch": "Breeder",
    "type": "node",
    "cost": 1,
-   "effect": "When you use Picnic, party members on your map who fought a wild Pokemon in the last 2 minutes get it too (the heal only if they aren't in a battle). It starts their own Picnic cooldown and skips anyone whose cooldown is running.",
+   "effect": "When you use Picnic, party members on your map who fought a wild Pokemon in the last 2 minutes get it too, unless their own Picnic is on cooldown. It starts that cooldown.",
    "levelReq": 30,
    "pathCost": 5,
-   "x": -83.9,
-   "y": 68.9,
+   "x": -83.5,
+   "y": 68.5,
    "id": "breeder-08",
    "stats": [],
    "linkIndex": 49
@@ -973,7 +974,7 @@
    "effect": "3% chance to keep an IV Powder or Everstone when breeding",
    "levelReq": null,
    "pathCost": 6,
-   "x": -41.3,
+   "x": -41.5,
    "y": 100.5,
    "id": "breeder-09",
    "stats": [
@@ -992,8 +993,8 @@
    "effect": "3% chance to keep an IV Powder or Everstone when breeding",
    "levelReq": null,
    "pathCost": 7,
-   "x": -46.8,
-   "y": 114.8,
+   "x": -46.9,
+   "y": 114.3,
    "id": "breeder-10",
    "stats": [
     {
@@ -1011,8 +1012,8 @@
    "effect": "5% chance to keep an IV Powder or Everstone when breeding; 5% chance per bred IV to roll twice and keep the higher",
    "levelReq": null,
    "pathCost": 9,
-   "x": -52.5,
-   "y": 128.5,
+   "x": -52.7,
+   "y": 129.3,
    "id": "breeder-11",
    "stats": [
     {
@@ -1034,8 +1035,8 @@
    "effect": "5% chance per bred IV to roll twice and keep the higher",
    "levelReq": null,
    "pathCost": 10,
-   "x": -58.4,
-   "y": 142.3,
+   "x": -58.0,
+   "y": 142.4,
    "id": "breeder-12",
    "stats": [
     {
@@ -1046,6 +1047,236 @@
    "linkIndex": 53
   },
   {
+   "name": "Nursery",
+   "branch": "Bridge",
+   "type": "node",
+   "cost": 2,
+   "effect": "Adds 2% to what Exp Share holders get of a battle's exp (50%, or 75% with Exp Share (Enhanced)); 3% chance per bred IV to roll twice and keep the higher",
+   "levelReq": null,
+   "pathCost": 4,
+   "x": -61.7,
+   "y": 43.9,
+   "id": "bridge-01",
+   "stats": [
+    {
+     "key": "exp-share-holders-share-50-56-75-81-enhanced",
+     "value": 2.0
+    },
+    {
+     "key": "chance-per-bred-iv-to-roll-twice",
+     "value": 3.0
+    }
+   ],
+   "linkIndex": 261
+  },
+  {
+   "name": "Caravan",
+   "branch": "Bridge",
+   "type": "node",
+   "cost": 2,
+   "effect": "+2% encounter rates in Safari Zones; 3% chance to keep an IV Powder or Everstone when breeding",
+   "levelReq": null,
+   "pathCost": 4,
+   "x": -22.6,
+   "y": 67.7,
+   "id": "bridge-02",
+   "stats": [
+    {
+     "key": "encounter-rates-in-safari-zones",
+     "value": 2.0
+    },
+    {
+     "key": "chance-to-keep-iv-powder-or-everstone",
+     "value": 3.0
+    }
+   ],
+   "linkIndex": 262
+  },
+  {
+   "name": "Trade Routes",
+   "branch": "Bridge",
+   "type": "node",
+   "cost": 2,
+   "effect": "-10% ferry fares; -3% Pokemart prices",
+   "levelReq": null,
+   "pathCost": 4,
+   "x": 31.7,
+   "y": 96.5,
+   "id": "bridge-03",
+   "stats": [
+    {
+     "key": "ferry-fares-reduction",
+     "value": 10.0
+    },
+    {
+     "key": "pokemart-prices-reduction",
+     "value": 3.0
+    }
+   ],
+   "linkIndex": 263
+  },
+  {
+   "name": "Stalker",
+   "branch": "Bridge",
+   "type": "node",
+   "cost": 2,
+   "effect": "+2% elite chance; +1% encounter rates",
+   "levelReq": null,
+   "pathCost": 5,
+   "x": -27.0,
+   "y": -83.7,
+   "id": "bridge-04",
+   "stats": [
+    {
+     "key": "elite-chance",
+     "value": 2.0
+    },
+    {
+     "key": "encounter-rates",
+     "value": 1.0
+    }
+   ],
+   "linkIndex": 264
+  },
+  {
+   "name": "Naturalist",
+   "branch": "Bridge",
+   "type": "node",
+   "cost": 2,
+   "effect": "+1% encounter rates; Adds 1% to the hidden ability chance of wild Pokemon (30% base)",
+   "levelReq": null,
+   "pathCost": 5,
+   "x": 26.0,
+   "y": -79.1,
+   "id": "bridge-05",
+   "stats": [
+    {
+     "key": "encounter-rates",
+     "value": 1.0
+    },
+    {
+     "key": "hidden-ability-chance-30-base",
+     "value": 1.0
+    }
+   ],
+   "linkIndex": 265
+  },
+  {
+   "name": "Tide Pools",
+   "branch": "Bridge",
+   "type": "node",
+   "cost": 2,
+   "effect": "+2% encounter rates while fishing; Adds 1% to the hidden ability chance of wild Pokemon (30% base)",
+   "levelReq": null,
+   "pathCost": 5,
+   "x": 73.1,
+   "y": -53.7,
+   "id": "bridge-06",
+   "stats": [
+    {
+     "key": "encounter-rates-while-fishing",
+     "value": 2.0
+    },
+    {
+     "key": "hidden-ability-chance-30-base",
+     "value": 1.0
+    }
+   ],
+   "linkIndex": 266
+  },
+  {
+   "name": "Prize Fighter",
+   "branch": "Bridge",
+   "type": "node",
+   "cost": 2,
+   "effect": "2% chance for double PvP Tokens from matches; +2% Hunter Tokens from contracts",
+   "levelReq": null,
+   "pathCost": 5,
+   "x": -66.3,
+   "y": -51.6,
+   "id": "bridge-07",
+   "stats": [
+    {
+     "key": "double-pvp-tokens-chance",
+     "value": 2.0
+    },
+    {
+     "key": "hunter-tokens-from-contracts",
+     "value": 2.0
+    }
+   ],
+   "linkIndex": 267
+  },
+  {
+   "name": "Sparring Partner",
+   "branch": "Bridge",
+   "type": "node",
+   "cost": 2,
+   "effect": "+5% money from gym leaders and the Elite Four; 2% chance for double Tower Tokens",
+   "levelReq": null,
+   "pathCost": 5,
+   "x": -87.2,
+   "y": -3.2,
+   "id": "bridge-08",
+   "stats": [
+    {
+     "key": "money-from-gym-leaders-and-elite-four",
+     "value": 5.0
+    },
+    {
+     "key": "double-tower-tokens-chance",
+     "value": 2.0
+    }
+   ],
+   "linkIndex": 268
+  },
+  {
+   "name": "Riverbed",
+   "branch": "Bridge",
+   "type": "node",
+   "cost": 2,
+   "effect": "+3% fishing exp; +3% mining exp",
+   "levelReq": null,
+   "pathCost": 5,
+   "x": 88.1,
+   "y": -0.7,
+   "id": "bridge-09",
+   "stats": [
+    {
+     "key": "fishing-exp",
+     "value": 3.0
+    },
+    {
+     "key": "mining-exp",
+     "value": 3.0
+    }
+   ],
+   "linkIndex": 269
+  },
+  {
+   "name": "Gem Broker",
+   "branch": "Bridge",
+   "type": "node",
+   "cost": 2,
+   "effect": "+2% gem sell price; +1% money from wild battles",
+   "levelReq": null,
+   "pathCost": 6,
+   "x": 79.0,
+   "y": 59.4,
+   "id": "bridge-10",
+   "stats": [
+    {
+     "key": "gem-sell-price",
+     "value": 2.0
+    },
+    {
+     "key": "money-from-wild-battles",
+     "value": 1.0
+    }
+   ],
+   "linkIndex": 270
+  },
+  {
    "name": "Ball Handler",
    "branch": "Collector",
    "type": "node",
@@ -1053,8 +1284,8 @@
    "effect": "+5% catch rate",
    "levelReq": null,
    "pathCost": 1,
-   "x": 29.8,
-   "y": -41.6,
+   "x": 29.2,
+   "y": -40.5,
    "id": "collector-01",
    "stats": [
     {
@@ -1069,11 +1300,11 @@
    "branch": "Collector",
    "type": "node",
    "cost": 1,
-   "effect": "Running from a wild Pokemon always works, unless you're trapped or on a map where you can't run.",
+   "effect": "Running from wild Pokemon always works, unless you're trapped or the map doesn't allow it.",
    "levelReq": null,
    "pathCost": 2,
-   "x": 28.5,
-   "y": -65.7,
+   "x": 27.9,
+   "y": -65.3,
    "id": "collector-02",
    "stats": [],
    "linkIndex": 55
@@ -1083,20 +1314,20 @@
    "branch": "Collector",
    "type": "node",
    "cost": 1,
-   "effect": "+3% drop chance on maps where you've caught every Pokemon that spawns there; +3% money from wild battles on maps where you've caught every Pokemon that spawns there",
+   "effect": "+1.5% drop chance on maps where you've caught every Pokemon that spawns there; +1.5% money from wild battles on maps where you've caught every Pokemon that spawns there",
    "levelReq": null,
    "pathCost": 2,
    "x": 32.5,
-   "y": -57.9,
+   "y": -58.2,
    "id": "collector-03",
    "stats": [
     {
      "key": "drop-chance-on-completed-maps",
-     "value": 3.0
+     "value": 1.5
     },
     {
      "key": "money-from-wild-battles-on-completed-maps",
-     "value": 3.0
+     "value": 1.5
     }
    ],
    "linkIndex": 56
@@ -1110,7 +1341,7 @@
    "levelReq": null,
    "pathCost": 2,
    "x": 41.6,
-   "y": -58.5,
+   "y": -57.5,
    "id": "collector-04",
    "stats": [
     {
@@ -1128,8 +1359,8 @@
    "effect": "Adds 2% to the Synchronize chance (26% base, 63% on legendary Pokemon)",
    "levelReq": null,
    "pathCost": 2,
-   "x": 44.1,
-   "y": -49.3,
+   "x": 43.6,
+   "y": -49.6,
    "id": "collector-05",
    "stats": [
     {
@@ -1147,8 +1378,8 @@
    "effect": "Adds 1% to the hidden ability chance of wild Pokemon (30% base)",
    "levelReq": null,
    "pathCost": 2,
-   "x": 48.9,
-   "y": -44.3,
+   "x": 48.8,
+   "y": -44.4,
    "id": "collector-06",
    "stats": [
     {
@@ -1167,7 +1398,7 @@
    "levelReq": null,
    "pathCost": 3,
    "x": 33.1,
-   "y": -80.2,
+   "y": -80.4,
    "id": "collector-07",
    "stats": [
     {
@@ -1182,20 +1413,20 @@
    "branch": "Collector",
    "type": "node",
    "cost": 1,
-   "effect": "+3% drop chance on maps where you've caught every Pokemon that spawns there; +3% money from wild battles on maps where you've caught every Pokemon that spawns there",
+   "effect": "+1.5% drop chance on maps where you've caught every Pokemon that spawns there; +1.5% money from wild battles on maps where you've caught every Pokemon that spawns there",
    "levelReq": null,
    "pathCost": 3,
-   "x": 39.2,
-   "y": -71.0,
+   "x": 39.0,
+   "y": -71.2,
    "id": "collector-08",
    "stats": [
     {
      "key": "drop-chance-on-completed-maps",
-     "value": 3.0
+     "value": 1.5
     },
     {
      "key": "money-from-wild-battles-on-completed-maps",
-     "value": 3.0
+     "value": 1.5
     }
    ],
    "linkIndex": 61
@@ -1208,8 +1439,8 @@
    "effect": "Adds 2% to the Synchronize chance (26% base, 63% on legendary Pokemon)",
    "levelReq": null,
    "pathCost": 3,
-   "x": 54.8,
-   "y": -60.2,
+   "x": 54.1,
+   "y": -60.1,
    "id": "collector-09",
    "stats": [
     {
@@ -1227,7 +1458,7 @@
    "effect": "Adds 1% to the hidden ability chance of wild Pokemon (30% base)",
    "levelReq": null,
    "pathCost": 3,
-   "x": 61.3,
+   "x": 60.6,
    "y": -53.6,
    "id": "collector-10",
    "stats": [
@@ -1247,7 +1478,7 @@
    "levelReq": null,
    "pathCost": 4,
    "x": 37.7,
-   "y": -94.3,
+   "y": -94.1,
    "id": "collector-11",
    "stats": [
     {
@@ -1262,20 +1493,20 @@
    "branch": "Collector",
    "type": "node",
    "cost": 1,
-   "effect": "+3% drop chance on maps where you've caught every Pokemon that spawns there; +3% money from wild battles on maps where you've caught every Pokemon that spawns there",
+   "effect": "+1.5% drop chance on maps where you've caught every Pokemon that spawns there; +1.5% money from wild battles on maps where you've caught every Pokemon that spawns there",
    "levelReq": null,
    "pathCost": 4,
-   "x": 46.4,
-   "y": -84.6,
+   "x": 46.2,
+   "y": -85.0,
    "id": "collector-12",
    "stats": [
     {
      "key": "drop-chance-on-completed-maps",
-     "value": 3.0
+     "value": 1.5
     },
     {
      "key": "money-from-wild-battles-on-completed-maps",
-     "value": 3.0
+     "value": 1.5
     }
    ],
    "linkIndex": 65
@@ -1288,8 +1519,8 @@
    "effect": "Each catch of the same species adds 1 to a combo, and knocking one out or running from one takes 1 off. +10% shiny chance on that species for every 5 in the combo, up to 2x at 50. Catching a different species starts a new combo.",
    "levelReq": 30,
    "pathCost": 4,
-   "x": 53.4,
-   "y": -78.0,
+   "x": 53.8,
+   "y": -75.5,
    "id": "collector-13",
    "stats": [],
    "linkIndex": 66
@@ -1302,8 +1533,8 @@
    "effect": "Adds 2% to the Synchronize chance (26% base, 63% on legendary Pokemon)",
    "levelReq": null,
    "pathCost": 4,
-   "x": 64.9,
-   "y": -70.8,
+   "x": 65.2,
+   "y": -71.2,
    "id": "collector-14",
    "stats": [
     {
@@ -1322,7 +1553,7 @@
    "levelReq": null,
    "pathCost": 4,
    "x": 73.1,
-   "y": -62.5,
+   "y": -62.9,
    "id": "collector-15",
    "stats": [
     {
@@ -1333,24 +1564,38 @@
    "linkIndex": 68
   },
   {
+   "name": "Shop Combo",
+   "branch": "Collector",
+   "type": "keystone",
+   "cost": 2,
+   "effect": "Each Pokemon you buy from a shop adds 1 to a combo for its species. +10% shiny chance on that species from shops for each one in the combo, up to 2x at 10. Buying a different species starts a new combo.",
+   "levelReq": 30,
+   "pathCost": 4,
+   "x": 66.2,
+   "y": -80.1,
+   "id": "collector-26",
+   "stats": [],
+   "linkIndex": 271
+  },
+  {
    "name": "Habitat Drops",
    "branch": "Collector",
    "type": "node",
    "cost": 1,
-   "effect": "+3% drop chance on maps where you've caught every Pokemon that spawns there; +3% money from wild battles on maps where you've caught every Pokemon that spawns there",
+   "effect": "+1.5% drop chance on maps where you've caught every Pokemon that spawns there; +1.5% money from wild battles on maps where you've caught every Pokemon that spawns there",
    "levelReq": null,
    "pathCost": 5,
    "x": 53.4,
-   "y": -97.4,
+   "y": -98.1,
    "id": "collector-16",
    "stats": [
     {
      "key": "drop-chance-on-completed-maps",
-     "value": 3.0
+     "value": 1.5
     },
     {
      "key": "money-from-wild-battles-on-completed-maps",
-     "value": 3.0
+     "value": 1.5
     }
    ],
    "linkIndex": 69
@@ -1363,8 +1608,8 @@
    "effect": "Adds 2% to the Synchronize chance (26% base, 63% on legendary Pokemon)",
    "levelReq": null,
    "pathCost": 5,
-   "x": 75.2,
-   "y": -82.0,
+   "x": 75.0,
+   "y": -81.8,
    "id": "collector-17",
    "stats": [
     {
@@ -1382,8 +1627,8 @@
    "effect": "Adds 1% to the hidden ability chance of wild Pokemon (30% base)",
    "levelReq": null,
    "pathCost": 5,
-   "x": 84.6,
-   "y": -72.0,
+   "x": 84.8,
+   "y": -72.7,
    "id": "collector-18",
    "stats": [
     {
@@ -1401,8 +1646,8 @@
    "effect": "+150 trainer exp per catch. -20% Pokemon exp and money from wild battles.",
    "levelReq": 30,
    "pathCost": 6,
-   "x": 45.9,
-   "y": -116.1,
+   "x": 47.8,
+   "y": -119.3,
    "id": "collector-19",
    "stats": [],
    "linkIndex": 72
@@ -1415,8 +1660,8 @@
    "effect": "Trainer exp the first time you catch each species in the wild: 250 for a Common, 500 for an Uncommon, 1,000 for a Rare, 2,000 for a Very Rare, 3,000 for an Extremely Rare or legendary.",
    "levelReq": null,
    "pathCost": 6,
-   "x": 60.7,
-   "y": -110.5,
+   "x": 60.6,
+   "y": -109.9,
    "id": "collector-20",
    "stats": [],
    "linkIndex": 73
@@ -1429,8 +1674,8 @@
    "effect": "Adds 2% to the Synchronize chance (26% base, 63% on legendary Pokemon)",
    "levelReq": null,
    "pathCost": 6,
-   "x": 85.6,
-   "y": -92.6,
+   "x": 85.5,
+   "y": -92.3,
    "id": "collector-21",
    "stats": [
     {
@@ -1448,8 +1693,8 @@
    "effect": "Adds 1% to the hidden ability chance of wild Pokemon (30% base)",
    "levelReq": null,
    "pathCost": 6,
-   "x": 96.4,
-   "y": -81.6,
+   "x": 96.0,
+   "y": -81.2,
    "id": "collector-22",
    "stats": [
     {
@@ -1467,8 +1712,8 @@
    "effect": "When a Rare, Very Rare or Extremely Rare Pokemon appears, you get one you haven't caught yet if that rarity on the map has one.",
    "levelReq": null,
    "pathCost": 8,
-   "x": 67.9,
-   "y": -123.6,
+   "x": 67.7,
+   "y": -122.9,
    "id": "collector-23",
    "stats": [],
    "linkIndex": 76
@@ -1478,11 +1723,11 @@
    "branch": "Collector",
    "type": "node",
    "cost": 2,
-   "effect": "+5% encounter rates in a region once you've caught every Pokemon that spawns there, Commons to Extremely Rares. Legendary encounters don't count, and neither do boss floors, Deep maps, the Faraway Islands, Ancient Dungeon or Altering Cave (no bonus there either). [shows per-region dex progress]",
+   "effect": "+5% encounter rates in a region once you've caught every Pokemon that spawns wild there. Legendary Pokemon don't count.",
    "levelReq": null,
    "pathCost": 10,
-   "x": 75.7,
-   "y": -137.0,
+   "x": 75.1,
+   "y": -136.0,
    "id": "collector-24",
    "stats": [
     {
@@ -1497,11 +1742,11 @@
    "branch": "Collector",
    "type": "skill",
    "cost": 2,
-   "effect": "For 30 minutes, the species you last battled replaces the other Pokemon of its rarity wherever it spawns. Rare, Very Rare and Extremely Rare Pokemon only, not legendary ones. Cooldown 4 h.",
+   "effect": "For 30 minutes, the species you last battled replaces the other Pokemon of its rarity wherever it spawns. Rare, Very Rare and Extremely Rare only. Cooldown 3 h.",
    "levelReq": null,
    "pathCost": 12,
    "x": 82.3,
-   "y": -150.2,
+   "y": -149.1,
    "id": "collector-25",
    "stats": [],
    "linkIndex": 78
@@ -1514,8 +1759,8 @@
    "effect": "-10% ferry fares",
    "levelReq": null,
    "pathCost": 1,
-   "x": 0.2,
-   "y": 48.7,
+   "x": 0.4,
+   "y": 49.8,
    "id": "explorer-01",
    "stats": [
     {
@@ -1533,8 +1778,8 @@
    "effect": "+3% encounter rates in Safari Zones",
    "levelReq": null,
    "pathCost": 2,
-   "x": 14.6,
-   "y": 62.1,
+   "x": 5.0,
+   "y": 63.5,
    "id": "explorer-02",
    "stats": [
     {
@@ -1552,8 +1797,8 @@
    "effect": "-10% ferry fares",
    "levelReq": null,
    "pathCost": 2,
-   "x": 0.2,
-   "y": 63.4,
+   "x": -4.9,
+   "y": 67.1,
    "id": "explorer-03",
    "stats": [
     {
@@ -1568,14 +1813,28 @@
    "branch": "Explorer",
    "type": "skill",
    "cost": 1,
-   "effect": "Teleport to a party member. You need to have been there or have as many badges as they do, plus any ticket or key item the way in asks for. You can't reach someone who is surfing without Surf, and Regroup never goes into Elite Four rooms. Cooldown 30 min.",
+   "effect": "Teleport to a party member, if you could get there on your own. Cooldown 30 min.",
    "levelReq": null,
    "pathCost": 2,
-   "x": -14.2,
-   "y": 62.2,
+   "x": -14.6,
+   "y": 62.9,
    "id": "explorer-04",
    "stats": [],
    "linkIndex": 82
+  },
+  {
+   "name": "Dig",
+   "branch": "Explorer",
+   "type": "skill",
+   "cost": 1,
+   "effect": "Travel to a cave you've been in. Cooldown 1 h.",
+   "levelReq": null,
+   "pathCost": 2,
+   "x": 14.8,
+   "y": 62.9,
+   "id": "explorer-08",
+   "stats": [],
+   "linkIndex": 86
   },
   {
    "name": "Safari Regular",
@@ -1585,8 +1844,8 @@
    "effect": "+3% encounter rates in Safari Zones",
    "levelReq": null,
    "pathCost": 3,
-   "x": 18.5,
-   "y": 76.6,
+   "x": 6.2,
+   "y": 78.9,
    "id": "explorer-05",
    "stats": [
     {
@@ -1604,8 +1863,8 @@
    "effect": "-30% ferry fares",
    "levelReq": null,
    "pathCost": 3,
-   "x": 0.2,
-   "y": 78.5,
+   "x": -6.2,
+   "y": 82.8,
    "id": "explorer-06",
    "stats": [
     {
@@ -1623,8 +1882,8 @@
    "effect": "-50% Regroup cooldown",
    "levelReq": null,
    "pathCost": 3,
-   "x": -18.3,
-   "y": 76.6,
+   "x": -18.6,
+   "y": 76.9,
    "id": "explorer-07",
    "stats": [
     {
@@ -1635,43 +1894,15 @@
    "linkIndex": 85
   },
   {
-   "name": "Dig",
-   "branch": "Explorer",
-   "type": "skill",
-   "cost": 1,
-   "effect": "Travel to a cave you've been in. Cooldown 1 h.",
-   "levelReq": null,
-   "pathCost": 4,
-   "x": 23.1,
-   "y": 91.0,
-   "id": "explorer-08",
-   "stats": [],
-   "linkIndex": 86
-  },
-  {
-   "name": "Fly",
-   "branch": "Explorer",
-   "type": "skill",
-   "cost": 1,
-   "effect": "Fly to a Pokecenter you've visited. Cooldown 30 min.",
-   "levelReq": null,
-   "pathCost": 4,
-   "x": 0.2,
-   "y": 93.6,
-   "id": "explorer-09",
-   "stats": [],
-   "linkIndex": 87
-  },
-  {
    "name": "Dig Cooldown",
    "branch": "Explorer",
    "type": "node",
    "cost": 1,
    "effect": "-25% Dig cooldown",
    "levelReq": null,
-   "pathCost": 5,
-   "x": 26.9,
-   "y": 105.6,
+   "pathCost": 3,
+   "x": 18.7,
+   "y": 76.3,
    "id": "explorer-10",
    "stats": [
     {
@@ -1682,6 +1913,39 @@
    "linkIndex": 88
   },
   {
+   "name": "Fly",
+   "branch": "Explorer",
+   "type": "skill",
+   "cost": 1,
+   "effect": "Fly to a Pokecenter you've visited. Cooldown 30 min.",
+   "levelReq": null,
+   "pathCost": 4,
+   "x": -8.2,
+   "y": 98.5,
+   "id": "explorer-09",
+   "stats": [],
+   "linkIndex": 87
+  },
+  {
+   "name": "Burrow",
+   "branch": "Explorer",
+   "type": "node",
+   "cost": 1,
+   "effect": "-25% Dig cooldown",
+   "levelReq": null,
+   "pathCost": 4,
+   "x": 23.2,
+   "y": 91.3,
+   "id": "explorer-13",
+   "stats": [
+    {
+     "key": "dig-cooldown-reduction",
+     "value": 25.0
+    }
+   ],
+   "linkIndex": 91
+  },
+  {
    "name": "Fly Cooldown",
    "branch": "Explorer",
    "type": "node",
@@ -1689,8 +1953,8 @@
    "effect": "-10% Fly cooldown",
    "levelReq": null,
    "pathCost": 5,
-   "x": 0.0,
-   "y": 108.5,
+   "x": -9.5,
+   "y": 112.2,
    "id": "explorer-11",
    "stats": [
     {
@@ -1705,33 +1969,14 @@
    "branch": "Explorer",
    "type": "keystone",
    "cost": 2,
-   "effect": "+4% money from wild battles and drop chance for each party member on your map who fought a wild Pokemon in the last 2 minutes, up to +16%. 2x Party EXP for party members on your map (2% -> 4% per member) while you're fighting wild Pokemon there too. -10% money from wild battles while nobody else is in your party.",
+   "effect": "+4% money from wild battles and drop chance for each party member on your map who fought a wild Pokemon in the last 2 minutes, up to +16%. Party members on your map get 2x Party EXP while you battle there too. -10% money from wild battles unless another party member fought a wild Pokemon in the last 2 minutes.",
    "levelReq": 30,
    "pathCost": 5,
-   "x": -24.3,
-   "y": 96.9,
+   "x": -24.8,
+   "y": 96.2,
    "id": "explorer-12",
    "stats": [],
    "linkIndex": 90
-  },
-  {
-   "name": "Burrow",
-   "branch": "Explorer",
-   "type": "node",
-   "cost": 1,
-   "effect": "-25% Dig cooldown",
-   "levelReq": null,
-   "pathCost": 6,
-   "x": 30.2,
-   "y": 120.0,
-   "id": "explorer-13",
-   "stats": [
-    {
-     "key": "dig-cooldown-reduction",
-     "value": 25.0
-    }
-   ],
-   "linkIndex": 91
   },
   {
    "name": "Safari Ranger",
@@ -1741,8 +1986,8 @@
    "effect": "In Safari Zones: +12% encounter rates. Everywhere else: -5% encounter rates.",
    "levelReq": 30,
    "pathCost": 6,
-   "x": 13.8,
-   "y": 101.6,
+   "x": 8.5,
+   "y": 98.8,
    "id": "explorer-14",
    "stats": [
     {
@@ -1766,8 +2011,8 @@
    "effect": "-25% Fly cooldown",
    "levelReq": null,
    "pathCost": 6,
-   "x": 0.0,
-   "y": 123.9,
+   "x": -10.8,
+   "y": 127.9,
    "id": "explorer-15",
    "stats": [
     {
@@ -1782,11 +2027,11 @@
    "branch": "Explorer",
    "type": "keystone",
    "cost": 3,
-   "effect": "On the cave maps Dig reaches (except the Stark Mountain Chamber): +5% encounter rates and +6% drop chance. Everywhere else: -5% encounter rates.",
+   "effect": "In caves Dig can reach (not Stark Mountain Chamber): +5% encounter rates and +6% drop chance. Everywhere else: -5% encounter rates.",
    "levelReq": 30,
-   "pathCost": 9,
-   "x": 38.0,
-   "y": 143.0,
+   "pathCost": 7,
+   "x": 28.1,
+   "y": 110.6,
    "id": "explorer-16",
    "stats": [],
    "linkIndex": 94
@@ -1794,39 +2039,26 @@
   {
    "name": "Nomad",
    "branch": "Explorer",
-   "type": "keystone",
-   "cost": 3,
-   "effect": "-40% Fly, Dig and Regroup cooldowns. +10% Pokemart prices, service prices and ferry fares.",
-   "levelReq": 30,
-   "pathCost": 9,
-   "x": 21.6,
-   "y": 142.3,
+   "type": "node",
+   "cost": 2,
+   "effect": "-30% Fly cooldown; -30% Dig cooldown; -30% Regroup cooldown",
+   "levelReq": null,
+   "pathCost": 8,
+   "x": 6.2,
+   "y": 141.7,
    "id": "explorer-17",
    "stats": [
     {
+     "key": "fly-cooldown-reduction",
+     "value": 30.0
+    },
+    {
      "key": "dig-cooldown-reduction",
-     "value": 40,
-     "keystone": true
+     "value": 30.0
     },
     {
      "key": "regroup-cooldown-reduction",
-     "value": 40,
-     "keystone": true
-    },
-    {
-     "key": "fly-cooldown-reduction",
-     "value": 40,
-     "keystone": true
-    },
-    {
-     "key": "pokemart-prices-reduction",
-     "value": -10,
-     "keystone": true
-    },
-    {
-     "key": "ferry-fares-reduction",
-     "value": -10,
-     "keystone": true
+     "value": 30.0
     }
    ],
    "linkIndex": 95
@@ -1835,12 +2067,12 @@
    "name": "Night Owl",
    "branch": "Explorer",
    "type": "keystone",
-   "cost": 3,
+   "cost": 5,
    "effect": "At night: +15% encounter rates and +10% shiny chance. Any other time: -2% encounter rates.",
    "levelReq": 30,
-   "pathCost": 9,
-   "x": 0,
-   "y": 145,
+   "pathCost": 11,
+   "x": -12.4,
+   "y": 147.9,
    "id": "explorer-18",
    "stats": [],
    "linkIndex": 96
@@ -1853,8 +2085,8 @@
    "effect": "+1% money from wild battles",
    "levelReq": null,
    "pathCost": 1,
-   "x": 29.7,
-   "y": 39.2,
+   "x": 28.6,
+   "y": 40.0,
    "id": "fortune-01",
    "stats": [
     {
@@ -1872,8 +2104,8 @@
    "effect": "+1% money from wild battles",
    "levelReq": null,
    "pathCost": 2,
-   "x": 48.7,
-   "y": 41.6,
+   "x": 48.8,
+   "y": 41.3,
    "id": "fortune-02",
    "stats": [
     {
@@ -1891,8 +2123,8 @@
    "effect": "+25% money from wild battles for 15 minutes. Cooldown 3 h.",
    "levelReq": null,
    "pathCost": 2,
-   "x": 42.1,
-   "y": 48.4,
+   "x": 42.3,
+   "y": 49.1,
    "id": "fortune-03",
    "stats": [],
    "linkIndex": 99
@@ -1905,8 +2137,8 @@
    "effect": "+1% drop chance",
    "levelReq": null,
    "pathCost": 2,
-   "x": 34.6,
-   "y": 54.1,
+   "x": 34.5,
+   "y": 53.7,
    "id": "fortune-04",
    "stats": [
     {
@@ -1924,8 +2156,8 @@
    "effect": "-3% Pokemart prices",
    "levelReq": null,
    "pathCost": 2,
-   "x": 26.1,
-   "y": 58.2,
+   "x": 26.0,
+   "y": 58.3,
    "id": "fortune-05",
    "stats": [
     {
@@ -1943,8 +2175,8 @@
    "effect": "+1% money from wild battles",
    "levelReq": null,
    "pathCost": 3,
-   "x": 60.7,
-   "y": 51.0,
+   "x": 60.6,
+   "y": 50.4,
    "id": "fortune-06",
    "stats": [
     {
@@ -1963,7 +2195,7 @@
    "levelReq": null,
    "pathCost": 3,
    "x": 52.1,
-   "y": 59.5,
+   "y": 60.2,
    "id": "fortune-07",
    "stats": [
     {
@@ -1981,8 +2213,8 @@
    "effect": "+1% drop chance",
    "levelReq": null,
    "pathCost": 3,
-   "x": 42.1,
-   "y": 66.7,
+   "x": 42.2,
+   "y": 66.4,
    "id": "fortune-08",
    "stats": [
     {
@@ -2000,8 +2232,8 @@
    "effect": "-7% Pokemart prices; -10% gender change and storage box prices",
    "levelReq": null,
    "pathCost": 3,
-   "x": 31.0,
-   "y": 72.6,
+   "x": 31.1,
+   "y": 73.0,
    "id": "fortune-09",
    "stats": [
     {
@@ -2024,7 +2256,7 @@
    "levelReq": null,
    "pathCost": 4,
    "x": 73.1,
-   "y": 59.5,
+   "y": 59.4,
    "id": "fortune-10",
    "stats": [
     {
@@ -2042,8 +2274,8 @@
    "effect": "+5 minutes of Pay Day",
    "levelReq": null,
    "pathCost": 4,
-   "x": 62.1,
-   "y": 70.7,
+   "x": 61.8,
+   "y": 71.0,
    "id": "fortune-11",
    "stats": [
     {
@@ -2061,8 +2293,8 @@
    "effect": "+1% drop chance",
    "levelReq": null,
    "pathCost": 4,
-   "x": 49.3,
-   "y": 79.8,
+   "x": 49.4,
+   "y": 79.5,
    "id": "fortune-12",
    "stats": [
     {
@@ -2079,9 +2311,9 @@
    "cost": 1,
    "effect": "Cancelling a Marketplace listing refunds its listing fee.",
    "levelReq": null,
-   "pathCost": 4,
-   "x": 35.6,
-   "y": 86.7,
+   "pathCost": 5,
+   "x": 35.7,
+   "y": 87.4,
    "id": "fortune-13",
    "stats": [],
    "linkIndex": 109
@@ -2094,8 +2326,8 @@
    "effect": "+1% money from wild battles",
    "levelReq": null,
    "pathCost": 5,
-   "x": 84.8,
-   "y": 69.3,
+   "x": 84.7,
+   "y": 69.1,
    "id": "fortune-14",
    "stats": [
     {
@@ -2113,8 +2345,8 @@
    "effect": "+1% drop chance",
    "levelReq": null,
    "pathCost": 5,
-   "x": 57.5,
-   "y": 92.3,
+   "x": 57.2,
+   "y": 92.0,
    "id": "fortune-15",
    "stats": [
     {
@@ -2132,8 +2364,8 @@
    "effect": "+1% money from wild battles",
    "levelReq": null,
    "pathCost": 6,
-   "x": 96.1,
-   "y": 79.0,
+   "x": 95.8,
+   "y": 78.9,
    "id": "fortune-16",
    "stats": [
     {
@@ -2151,8 +2383,8 @@
    "effect": "+1% drop chance",
    "levelReq": null,
    "pathCost": 6,
-   "x": 64.9,
-   "y": 105.6,
+   "x": 65.1,
+   "y": 105.0,
    "id": "fortune-17",
    "stats": [
     {
@@ -2167,18 +2399,13 @@
    "branch": "Fortune",
    "type": "keystone",
    "cost": 2,
-   "effect": "-20% Pokemart prices, service prices and ferry fares. -10% money from wild and trainer battles.",
+   "effect": "-20% service prices and ferry fares. -10% money from wild and trainer battles.",
    "levelReq": 30,
-   "pathCost": 6,
-   "x": 45.9,
-   "y": 109.5,
+   "pathCost": 7,
+   "x": 43.8,
+   "y": 106.0,
    "id": "fortune-18",
    "stats": [
-    {
-     "key": "pokemart-prices-reduction",
-     "value": 20,
-     "keystone": true
-    },
     {
      "key": "ferry-fares-reduction",
      "value": 20,
@@ -2198,42 +2425,42 @@
    "linkIndex": 114
   },
   {
-   "name": "Wild Money",
+   "name": "Big Earner",
    "branch": "Fortune",
    "type": "node",
    "cost": 1,
-   "effect": "+1% money from wild battles",
+   "effect": "+3% money from wild battles",
    "levelReq": null,
    "pathCost": 7,
-   "x": 107.5,
-   "y": 88.5,
-   "id": "fortune-19",
+   "x": 107.6,
+   "y": 89.3,
+   "id": "fortune-29",
    "stats": [
     {
      "key": "money-from-wild-battles",
-     "value": 1.0
+     "value": 3.0
     }
    ],
-   "linkIndex": 115
+   "linkIndex": 125
   },
   {
-   "name": "Drop Chance",
+   "name": "Lucky Find",
    "branch": "Fortune",
    "type": "node",
    "cost": 1,
-   "effect": "+1% drop chance",
+   "effect": "+3% drop chance",
    "levelReq": null,
    "pathCost": 7,
-   "x": 72.8,
-   "y": 118.4,
-   "id": "fortune-20",
+   "x": 72.9,
+   "y": 118.8,
+   "id": "fortune-30",
    "stats": [
     {
      "key": "drop-chance",
-     "value": 1.0
+     "value": 3.0
     }
    ],
-   "linkIndex": 116
+   "linkIndex": 126
   },
   {
    "name": "Wild Money",
@@ -2244,7 +2471,7 @@
    "levelReq": null,
    "pathCost": 8,
    "x": 118.7,
-   "y": 98.4,
+   "y": 97.8,
    "id": "fortune-21",
    "stats": [
     {
@@ -2262,8 +2489,8 @@
    "effect": "+1% drop chance",
    "levelReq": null,
    "pathCost": 8,
-   "x": 80.7,
-   "y": 131.1,
+   "x": 80.8,
+   "y": 130.5,
    "id": "fortune-22",
    "stats": [
     {
@@ -2274,6 +2501,63 @@
    "linkIndex": 118
   },
   {
+   "name": "Elite Rewards",
+   "branch": "Fortune",
+   "type": "node",
+   "cost": 1,
+   "effect": "+3% Pokemon exp and money from elites",
+   "levelReq": null,
+   "pathCost": 8,
+   "x": 109.6,
+   "y": 106.3,
+   "id": "fortune-35",
+   "stats": [
+    {
+     "key": "pokemon-exp-and-money-from-elites",
+     "value": 3.0
+    }
+   ],
+   "linkIndex": 272
+  },
+  {
+   "name": "TM Drops",
+   "branch": "Fortune",
+   "type": "node",
+   "cost": 1,
+   "effect": "+25% TM drop chance",
+   "levelReq": null,
+   "pathCost": 8,
+   "x": 90.6,
+   "y": 122.7,
+   "id": "fortune-36",
+   "stats": [
+    {
+     "key": "tm-drop-chance",
+     "value": 25.0
+    }
+   ],
+   "linkIndex": 273
+  },
+  {
+   "name": "Evolution Stone Drops",
+   "branch": "Fortune",
+   "type": "node",
+   "cost": 1,
+   "effect": "+25% evolution stone drop chance",
+   "levelReq": null,
+   "pathCost": 8,
+   "x": 69.0,
+   "y": 135.8,
+   "id": "fortune-37",
+   "stats": [
+    {
+     "key": "evolution-stone-drop-chance",
+     "value": 25.0
+    }
+   ],
+   "linkIndex": 274
+  },
+  {
    "name": "Wild Money",
    "branch": "Fortune",
    "type": "node",
@@ -2282,7 +2566,7 @@
    "levelReq": null,
    "pathCost": 9,
    "x": 130.5,
-   "y": 108.2,
+   "y": 107.6,
    "id": "fortune-23",
    "stats": [
     {
@@ -2300,7 +2584,7 @@
    "effect": "+1% drop chance",
    "levelReq": null,
    "pathCost": 9,
-   "x": 88.5,
+   "x": 88.6,
    "y": 143.6,
    "id": "fortune-24",
    "stats": [
@@ -2312,6 +2596,63 @@
    "linkIndex": 120
   },
   {
+   "name": "Elite Rewards",
+   "branch": "Fortune",
+   "type": "node",
+   "cost": 1,
+   "effect": "+3% Pokemon exp and money from elites",
+   "levelReq": null,
+   "pathCost": 9,
+   "x": 118.7,
+   "y": 115.5,
+   "id": "fortune-38",
+   "stats": [
+    {
+     "key": "pokemon-exp-and-money-from-elites",
+     "value": 3.0
+    }
+   ],
+   "linkIndex": 275
+  },
+  {
+   "name": "Scholar",
+   "branch": "Fortune",
+   "type": "node",
+   "cost": 1,
+   "effect": "+25% TM drop chance",
+   "levelReq": null,
+   "pathCost": 9,
+   "x": 98.5,
+   "y": 134.5,
+   "id": "fortune-39",
+   "stats": [
+    {
+     "key": "tm-drop-chance",
+     "value": 25.0
+    }
+   ],
+   "linkIndex": 276
+  },
+  {
+   "name": "Alchemist",
+   "branch": "Fortune",
+   "type": "node",
+   "cost": 1,
+   "effect": "+25% evolution stone drop chance",
+   "levelReq": null,
+   "pathCost": 9,
+   "x": 75.6,
+   "y": 148.2,
+   "id": "fortune-40",
+   "stats": [
+    {
+     "key": "evolution-stone-drop-chance",
+     "value": 25.0
+    }
+   ],
+   "linkIndex": 277
+  },
+  {
    "name": "Wild Money",
    "branch": "Fortune",
    "type": "node",
@@ -2319,8 +2660,8 @@
    "effect": "+1% money from wild battles",
    "levelReq": null,
    "pathCost": 10,
-   "x": 142.3,
-   "y": 117.4,
+   "x": 141.6,
+   "y": 117.5,
    "id": "fortune-25",
    "stats": [
     {
@@ -2338,7 +2679,7 @@
    "effect": "+1% drop chance",
    "levelReq": null,
    "pathCost": 10,
-   "x": 96.4,
+   "x": 96.5,
    "y": 156.7,
    "id": "fortune-26",
    "stats": [
@@ -2350,6 +2691,25 @@
    "linkIndex": 122
   },
   {
+   "name": "Big Game",
+   "branch": "Fortune",
+   "type": "node",
+   "cost": 1,
+   "effect": "+4% Pokemon exp and money from elites",
+   "levelReq": null,
+   "pathCost": 10,
+   "x": 128.5,
+   "y": 126.0,
+   "id": "fortune-41",
+   "stats": [
+    {
+     "key": "pokemon-exp-and-money-from-elites",
+     "value": 4.0
+    }
+   ],
+   "linkIndex": 278
+  },
+  {
    "name": "Wild Money",
    "branch": "Fortune",
    "type": "node",
@@ -2358,7 +2718,7 @@
    "levelReq": null,
    "pathCost": 11,
    "x": 153.4,
-   "y": 127.9,
+   "y": 126.6,
    "id": "fortune-27",
    "stats": [
     {
@@ -2377,7 +2737,7 @@
    "levelReq": null,
    "pathCost": 11,
    "x": 104.3,
-   "y": 169.8,
+   "y": 169.1,
    "id": "fortune-28",
    "stats": [
     {
@@ -2388,42 +2748,42 @@
    "linkIndex": 124
   },
   {
-   "name": "Big Earner",
+   "name": "Wild Money",
    "branch": "Fortune",
    "type": "node",
    "cost": 1,
-   "effect": "+3% money from wild battles",
+   "effect": "+1% money from wild battles",
    "levelReq": null,
    "pathCost": 12,
    "x": 165.2,
-   "y": 137.0,
-   "id": "fortune-29",
+   "y": 136.4,
+   "id": "fortune-19",
    "stats": [
     {
      "key": "money-from-wild-battles",
-     "value": 3.0
+     "value": 1.0
     }
    ],
-   "linkIndex": 125
+   "linkIndex": 115
   },
   {
-   "name": "Lucky Find",
+   "name": "Drop Chance",
    "branch": "Fortune",
    "type": "node",
    "cost": 1,
-   "effect": "+3% drop chance",
+   "effect": "+1% drop chance",
    "levelReq": null,
    "pathCost": 12,
-   "x": 112.1,
-   "y": 182.3,
-   "id": "fortune-30",
+   "x": 112.2,
+   "y": 182.2,
+   "id": "fortune-20",
    "stats": [
     {
      "key": "drop-chance",
-     "value": 3.0
+     "value": 1.0
     }
    ],
-   "linkIndex": 126
+   "linkIndex": 116
   },
   {
    "name": "Windfall",
@@ -2433,8 +2793,8 @@
    "effect": "+1% money from wild battles",
    "levelReq": null,
    "pathCost": 13,
-   "x": 176.4,
-   "y": 146.2,
+   "x": 176.9,
+   "y": 146.9,
    "id": "fortune-31",
    "stats": [
     {
@@ -2453,7 +2813,7 @@
    "levelReq": null,
    "pathCost": 13,
    "x": 120.0,
-   "y": 195.4,
+   "y": 195.3,
    "id": "fortune-32",
    "stats": [
     {
@@ -2468,22 +2828,22 @@
    "branch": "Fortune",
    "type": "keystone",
    "cost": 2,
-   "effect": "While you're not in a party: +10% money from wild battles and +5% drop chance. You get no Party EXP bonus and no Hunter assist credit.",
+   "effect": "While you're not in a party: +8% money from wild battles and +4% drop chance. You get no Party EXP bonus and no Hunter assist credit.",
    "levelReq": 30,
    "pathCost": 15,
-   "x": 193,
-   "y": 160,
+   "x": 192.3,
+   "y": 159.7,
    "id": "fortune-33",
    "stats": [
     {
      "key": "money-from-wild-battles",
-     "value": 10,
+     "value": 8,
      "keystone": true,
      "condition": "solo"
     },
     {
      "key": "drop-chance",
-     "value": 5,
+     "value": 4,
      "keystone": true,
      "condition": "solo"
     }
@@ -2495,21 +2855,21 @@
    "branch": "Fortune",
    "type": "keystone",
    "cost": 2,
-   "effect": "+20% drop chance. -10% money from wild battles.",
+   "effect": "+25% drop chance. -15% money from wild battles.",
    "levelReq": 30,
    "pathCost": 15,
-   "x": 131,
-   "y": 213,
+   "x": 130.8,
+   "y": 212.6,
    "id": "fortune-34",
    "stats": [
     {
      "key": "drop-chance",
-     "value": 20,
+     "value": 25,
      "keystone": true
     },
     {
      "key": "money-from-wild-battles",
-     "value": -10,
+     "value": -15,
      "keystone": true
     }
    ],
@@ -2520,11 +2880,11 @@
    "branch": "Hunter",
    "type": "node",
    "cost": 1,
-   "effect": "+3% hunting exp (multiplies with the Hunter exp perks)",
+   "effect": "+3% hunting exp",
    "levelReq": null,
    "pathCost": 1,
-   "x": -29.3,
-   "y": -42.1,
+   "x": -29.0,
+   "y": -40.5,
    "id": "hunter-01",
    "stats": [
     {
@@ -2539,11 +2899,11 @@
    "branch": "Hunter",
    "type": "node",
    "cost": 1,
-   "effect": "+3% hunting exp (multiplies with the Hunter exp perks)",
+   "effect": "+3% hunting exp",
    "levelReq": null,
    "pathCost": 2,
-   "x": -48.5,
-   "y": -44.0,
+   "x": -48.6,
+   "y": -44.4,
    "id": "hunter-02",
    "stats": [
     {
@@ -2561,8 +2921,8 @@
    "effect": "+3% Hunter Tokens from contracts",
    "levelReq": null,
    "pathCost": 2,
-   "x": -43.7,
-   "y": -49.3,
+   "x": -43.4,
+   "y": -49.6,
    "id": "hunter-03",
    "stats": [
     {
@@ -2580,8 +2940,8 @@
    "effect": "-15% contract cancel and block costs",
    "levelReq": null,
    "pathCost": 2,
-   "x": -42.4,
-   "y": -59.1,
+   "x": -42.1,
+   "y": -60.1,
    "id": "hunter-04",
    "stats": [
     {
@@ -2599,8 +2959,8 @@
    "effect": "+4% elite chance",
    "levelReq": null,
    "pathCost": 2,
-   "x": -32.2,
-   "y": -57.8,
+   "x": -32.3,
+   "y": -58.2,
    "id": "hunter-05",
    "stats": [
     {
@@ -2618,8 +2978,8 @@
    "effect": "+20% group battle chance with the Hunter's Horn perk",
    "levelReq": null,
    "pathCost": 2,
-   "x": -26.0,
-   "y": -61.1,
+   "x": -25.7,
+   "y": -61.4,
    "id": "hunter-06",
    "stats": [
     {
@@ -2634,11 +2994,11 @@
    "branch": "Hunter",
    "type": "node",
    "cost": 1,
-   "effect": "+3% hunting exp (multiplies with the Hunter exp perks)",
+   "effect": "+3% hunting exp",
    "levelReq": null,
    "pathCost": 3,
-   "x": -61.0,
-   "y": -53.8,
+   "x": -60.4,
+   "y": -53.6,
    "id": "hunter-07",
    "stats": [
     {
@@ -2656,8 +3016,8 @@
    "effect": "+3% Hunter Tokens from contracts",
    "levelReq": null,
    "pathCost": 3,
-   "x": -54.2,
-   "y": -60.0,
+   "x": -53.9,
+   "y": -60.1,
    "id": "hunter-08",
    "stats": [
     {
@@ -2675,8 +3035,8 @@
    "effect": "-35% contract cancel and block costs",
    "levelReq": null,
    "pathCost": 3,
-   "x": -50.9,
-   "y": -71.6,
+   "x": -50.6,
+   "y": -71.2,
    "id": "hunter-09",
    "stats": [
     {
@@ -2694,8 +3054,8 @@
    "effect": "+4% elite chance",
    "levelReq": null,
    "pathCost": 3,
-   "x": -39.1,
-   "y": -71.0,
+   "x": -38.8,
+   "y": -71.2,
    "id": "hunter-10",
    "stats": [
     {
@@ -2713,8 +3073,8 @@
    "effect": "+20% group battle chance with the Hunter's Horn perk",
    "levelReq": null,
    "pathCost": 3,
-   "x": -30.6,
-   "y": -74.9,
+   "x": -31.0,
+   "y": -75.2,
    "id": "hunter-11",
    "stats": [
     {
@@ -2729,11 +3089,11 @@
    "branch": "Hunter",
    "type": "node",
    "cost": 1,
-   "effect": "+3% hunting exp (multiplies with the Hunter exp perks)",
+   "effect": "+3% hunting exp",
    "levelReq": null,
    "pathCost": 4,
-   "x": -73.0,
-   "y": -62.3,
+   "x": -72.8,
+   "y": -62.7,
    "id": "hunter-12",
    "stats": [
     {
@@ -2751,8 +3111,8 @@
    "effect": "+3% Hunter Tokens from contracts",
    "levelReq": null,
    "pathCost": 4,
-   "x": -64.6,
-   "y": -70.8,
+   "x": -65.0,
+   "y": -71.2,
    "id": "hunter-13",
    "stats": [
     {
@@ -2767,11 +3127,11 @@
    "branch": "Hunter",
    "type": "node",
    "cost": 1,
-   "effect": "2% chance a kill or catch counts twice toward your Hunter contract, rolled separately from Hunter's Tally",
+   "effect": "2% chance a kill or catch counts twice toward your Hunter contract",
    "levelReq": null,
    "pathCost": 4,
-   "x": -71.5,
-   "y": -99.0,
+   "x": -70.9,
+   "y": -99.4,
    "id": "hunter-14",
    "stats": [
     {
@@ -2789,8 +3149,8 @@
    "effect": "Once a day, abandoning a contract keeps your streak.",
    "levelReq": null,
    "pathCost": 4,
-   "x": -62.3,
-   "y": -87.2,
+   "x": -62.4,
+   "y": -86.3,
    "id": "hunter-15",
    "stats": [],
    "linkIndex": 145
@@ -2803,8 +3163,8 @@
    "effect": "+4% elite chance",
    "levelReq": null,
    "pathCost": 4,
-   "x": -46.3,
-   "y": -84.0,
+   "x": -46.0,
+   "y": -85.0,
    "id": "hunter-16",
    "stats": [
     {
@@ -2822,8 +3182,8 @@
    "effect": "+20% group battle chance with the Hunter's Horn perk",
    "levelReq": null,
    "pathCost": 4,
-   "x": -35.6,
-   "y": -89.3,
+   "x": -35.5,
+   "y": -89.5,
    "id": "hunter-17",
    "stats": [
     {
@@ -2838,11 +3198,11 @@
    "branch": "Hunter",
    "type": "node",
    "cost": 1,
-   "effect": "+3% hunting exp (multiplies with the Hunter exp perks)",
+   "effect": "+3% hunting exp",
    "levelReq": null,
    "pathCost": 5,
    "x": -84.6,
-   "y": -72.0,
+   "y": -72.5,
    "id": "hunter-18",
    "stats": [
     {
@@ -2857,11 +3217,11 @@
    "branch": "Hunter",
    "type": "node",
    "cost": 1,
-   "effect": "+3% Hunter Tokens from contracts; +50% bounty chance (5% -> 7.5% of contracts, Grandmaster Vex 10% -> 15%)",
+   "effect": "+3% Hunter Tokens from contracts; +50% bounty chance (5% -> 7.5% of contracts)",
    "levelReq": null,
    "pathCost": 5,
-   "x": -75.4,
-   "y": -81.3,
+   "x": -74.8,
+   "y": -81.0,
    "id": "hunter-19",
    "stats": [
     {
@@ -2880,11 +3240,11 @@
    "branch": "Hunter",
    "type": "node",
    "cost": 1,
-   "effect": "4% chance a kill or catch counts twice toward your Hunter contract, rolled separately from Hunter's Tally",
+   "effect": "4% chance a kill or catch counts twice toward your Hunter contract",
    "levelReq": null,
    "pathCost": 5,
-   "x": -80.0,
-   "y": -111.5,
+   "x": -80.1,
+   "y": -111.2,
    "id": "hunter-20",
    "stats": [
     {
@@ -2902,8 +3262,8 @@
    "effect": "+4% elite chance",
    "levelReq": null,
    "pathCost": 5,
-   "x": -53.1,
-   "y": -97.3,
+   "x": -53.2,
+   "y": -98.1,
    "id": "hunter-21",
    "stats": [
     {
@@ -2921,8 +3281,8 @@
    "effect": "+40% group battle chance with the Hunter's Horn perk",
    "levelReq": null,
    "pathCost": 5,
-   "x": -41.1,
-   "y": -103.0,
+   "x": -40.8,
+   "y": -102.6,
    "id": "hunter-22",
    "stats": [
     {
@@ -2937,11 +3297,11 @@
    "branch": "Hunter",
    "type": "node",
    "cost": 1,
-   "effect": "+3% hunting exp (multiplies with the Hunter exp perks)",
+   "effect": "+3% hunting exp",
    "levelReq": null,
    "pathCost": 6,
    "x": -95.7,
-   "y": -82.0,
+   "y": -82.4,
    "id": "hunter-23",
    "stats": [
     {
@@ -2956,11 +3316,11 @@
    "branch": "Hunter",
    "type": "node",
    "cost": 1,
-   "effect": "+3% hunting exp (multiplies with the Hunter exp perks)",
+   "effect": "+3% hunting exp",
    "levelReq": null,
    "pathCost": 7,
    "x": -107.5,
-   "y": -91.1,
+   "y": -91.5,
    "id": "hunter-24",
    "stats": [
     {
@@ -2978,8 +3338,8 @@
    "effect": "Kills and catches count twice toward your Hunter contract for 10 minutes. Cooldown 2 h.",
    "levelReq": null,
    "pathCost": 7,
-   "x": -85.2,
-   "y": -92.5,
+   "x": -84.6,
+   "y": -92.2,
    "id": "hunter-25",
    "stats": [],
    "linkIndex": 155
@@ -2992,8 +3352,8 @@
    "effect": "+9% elite chance",
    "levelReq": null,
    "pathCost": 7,
-   "x": -61.0,
-   "y": -110.8,
+   "x": -60.5,
+   "y": -109.9,
    "id": "hunter-26",
    "stats": [
     {
@@ -3008,11 +3368,11 @@
    "branch": "Hunter",
    "type": "node",
    "cost": 1,
-   "effect": "+6% hunting exp (multiplies with the Hunter exp perks)",
+   "effect": "+6% hunting exp",
    "levelReq": null,
    "pathCost": 8,
-   "x": -118.7,
-   "y": -101.0,
+   "x": -119.3,
+   "y": -100.7,
    "id": "hunter-27",
    "stats": [
     {
@@ -3030,8 +3390,8 @@
    "effect": "With the Hunter's Horn perk, every group battle is a horde of 5. -50% group battle chance (1.4% -> 0.7% of encounters).",
    "levelReq": 30,
    "pathCost": 8,
-   "x": -49,
-   "y": -123,
+   "x": -49.0,
+   "y": -123.3,
    "id": "hunter-28",
    "stats": [],
    "linkIndex": 158
@@ -3041,11 +3401,11 @@
    "branch": "Hunter",
    "type": "node",
    "cost": 1,
-   "effect": "+3% hunting exp (multiplies with the Hunter exp perks); +3% Hunter Tokens from contracts",
+   "effect": "+3% hunting exp; +3% Hunter Tokens from contracts",
    "levelReq": null,
    "pathCost": 9,
-   "x": -130.5,
-   "y": -110.5,
+   "x": -130.4,
+   "y": -109.9,
    "id": "hunter-29",
    "stats": [
     {
@@ -3064,11 +3424,11 @@
    "branch": "Hunter",
    "type": "node",
    "cost": 3,
-   "effect": "Elite Token share of elite drops 20% -> 24%",
+   "effect": "Elite Token share of elite drops 20% -> 24%.",
    "levelReq": null,
    "pathCost": 10,
-   "x": -68.2,
-   "y": -123.9,
+   "x": -67.7,
+   "y": -123.6,
    "id": "hunter-30",
    "stats": [],
    "linkIndex": 160
@@ -3078,11 +3438,11 @@
    "branch": "Hunter",
    "type": "node",
    "cost": 1,
-   "effect": "Elite HP 6x -> 5x (on maps with a stat boost, 1x less than usual)",
+   "effect": "Elite HP 6x -> 5x.",
    "levelReq": null,
    "pathCost": 11,
-   "x": -75.4,
-   "y": -137.0,
+   "x": -74.8,
+   "y": -136.7,
    "id": "hunter-31",
    "stats": [],
    "linkIndex": 161
@@ -3095,13 +3455,18 @@
    "effect": "+15% elite chance (1 in 200 -> 1 in 174) and +20% Pokemon exp and money from elites. -10% money and drop chance from other wild Pokemon.",
    "levelReq": 30,
    "pathCost": 13,
-   "x": -87.2,
-   "y": -159.3,
+   "x": -85.6,
+   "y": -155.3,
    "id": "hunter-32",
    "stats": [
     {
      "key": "elite-chance",
      "value": 15,
+     "keystone": true
+    },
+    {
+     "key": "pokemon-exp-and-money-from-elites",
+     "value": 20,
      "keystone": true
     }
    ],
@@ -3115,8 +3480,8 @@
    "effect": "+3% mining exp",
    "levelReq": null,
    "pathCost": 1,
-   "x": 47.5,
-   "y": 14.1,
+   "x": 48.2,
+   "y": 15.1,
    "id": "prospector-01",
    "stats": [
     {
@@ -3134,8 +3499,8 @@
    "effect": "+3% mining exp",
    "levelReq": null,
    "pathCost": 2,
-   "x": 65.2,
-   "y": 4.9,
+   "x": 64.5,
+   "y": 4.6,
    "id": "prospector-02",
    "stats": [
     {
@@ -3153,8 +3518,8 @@
    "effect": "-4% time between mining swings",
    "levelReq": null,
    "pathCost": 2,
-   "x": 62.1,
-   "y": 18.9,
+   "x": 61.9,
+   "y": 18.4,
    "id": "prospector-03",
    "stats": [
     {
@@ -3172,8 +3537,8 @@
    "effect": "Adds 2% to your pickaxe's double gem chance",
    "levelReq": null,
    "pathCost": 2,
-   "x": 56.1,
-   "y": 32.0,
+   "x": 56.0,
+   "y": 31.5,
    "id": "prospector-04",
    "stats": [
     {
@@ -3191,8 +3556,8 @@
    "effect": "+3% mining exp",
    "levelReq": null,
    "pathCost": 3,
-   "x": 80.0,
-   "y": 4.9,
+   "x": 80.3,
+   "y": 5.2,
    "id": "prospector-05",
    "stats": [
     {
@@ -3210,8 +3575,8 @@
    "effect": "-4% time between mining swings",
    "levelReq": null,
    "pathCost": 3,
-   "x": 76.2,
-   "y": 23.1,
+   "x": 76.3,
+   "y": 22.8,
    "id": "prospector-06",
    "stats": [
     {
@@ -3229,8 +3594,8 @@
    "effect": "Adds 2% to your pickaxe's double gem chance",
    "levelReq": null,
    "pathCost": 3,
-   "x": 68.7,
-   "y": 39.8,
+   "x": 68.5,
+   "y": 40.0,
    "id": "prospector-07",
    "stats": [
     {
@@ -3248,8 +3613,8 @@
    "effect": "+3% mining exp",
    "levelReq": null,
    "pathCost": 4,
-   "x": 95.1,
-   "y": 4.6,
+   "x": 95.3,
+   "y": 5.2,
    "id": "prospector-08",
    "stats": [
     {
@@ -3267,8 +3632,8 @@
    "effect": "-4% time between mining swings",
    "levelReq": null,
    "pathCost": 4,
-   "x": 90.8,
-   "y": 27.9,
+   "x": 90.7,
+   "y": 27.4,
    "id": "prospector-09",
    "stats": [
     {
@@ -3286,8 +3651,8 @@
    "effect": "Adds 2% to your pickaxe's double gem chance",
    "levelReq": null,
    "pathCost": 4,
-   "x": 80.8,
-   "y": 49.0,
+   "x": 80.9,
+   "y": 49.6,
    "id": "prospector-10",
    "stats": [
     {
@@ -3305,8 +3670,8 @@
    "effect": "+3% mining exp",
    "levelReq": null,
    "pathCost": 5,
-   "x": 110.2,
-   "y": 5.9,
+   "x": 109.7,
+   "y": 5.8,
    "id": "prospector-11",
    "stats": [
     {
@@ -3324,8 +3689,8 @@
    "effect": "Adds 1% to each swing's chance to break the rock",
    "levelReq": null,
    "pathCost": 5,
-   "x": 104.9,
-   "y": 32.5,
+   "x": 105.1,
+   "y": 32.6,
    "id": "prospector-12",
    "stats": [
     {
@@ -3343,8 +3708,8 @@
    "effect": "+3% mining exp",
    "levelReq": null,
    "pathCost": 6,
-   "x": 125.2,
-   "y": 6.6,
+   "x": 124.7,
+   "y": 7.1,
    "id": "prospector-13",
    "stats": [
     {
@@ -3362,8 +3727,8 @@
    "effect": "Adds 1% to each swing's chance to break the rock",
    "levelReq": null,
    "pathCost": 6,
-   "x": 119.3,
-   "y": 37.0,
+   "x": 119.5,
+   "y": 37.2,
    "id": "prospector-14",
    "stats": [
     {
@@ -3381,8 +3746,8 @@
    "effect": "+4% gem sell price",
    "levelReq": null,
    "pathCost": 6,
-   "x": 93.8,
-   "y": 56.7,
+   "x": 94.0,
+   "y": 57.5,
    "id": "prospector-15",
    "stats": [
     {
@@ -3400,8 +3765,8 @@
    "effect": "+3% mining exp",
    "levelReq": null,
    "pathCost": 7,
-   "x": 140.3,
-   "y": 7.9,
+   "x": 139.8,
+   "y": 7.8,
    "id": "prospector-16",
    "stats": [
     {
@@ -3419,8 +3784,8 @@
    "effect": "Adds 1% to each swing's chance to break the rock",
    "levelReq": null,
    "pathCost": 7,
-   "x": 133.8,
-   "y": 41.6,
+   "x": 133.9,
+   "y": 42.4,
    "id": "prospector-17",
    "stats": [
     {
@@ -3438,8 +3803,8 @@
    "effect": "2x gems on your next 5 gem drops from mining. Rainbow Gemstones don't count. Cooldown 30 min.",
    "levelReq": null,
    "pathCost": 7,
-   "x": 106.6,
-   "y": 64.6,
+   "x": 107.0,
+   "y": 65.1,
    "id": "prospector-18",
    "stats": [],
    "linkIndex": 180
@@ -3452,8 +3817,8 @@
    "effect": "Every rock you break has a 1% chance to also give a fossil shard. Dark, Lava and Rainbow Rocks can give any shard, other rocks Helix, Dome or Amber.",
    "levelReq": null,
    "pathCost": 8,
-   "x": 147.9,
-   "y": 46.2,
+   "x": 147.6,
+   "y": 47.0,
    "id": "prospector-19",
    "stats": [],
    "linkIndex": 181
@@ -3466,8 +3831,8 @@
    "effect": "-33% Rich Vein cooldown",
    "levelReq": null,
    "pathCost": 8,
-   "x": 119.3,
-   "y": 72.5,
+   "x": 119.4,
+   "y": 73.0,
    "id": "prospector-20",
    "stats": [
     {
@@ -3485,8 +3850,8 @@
    "effect": "+6% mining exp",
    "levelReq": null,
    "pathCost": 9,
-   "x": 155.4,
-   "y": 9.2,
+   "x": 155.5,
+   "y": 9.7,
    "id": "prospector-21",
    "stats": [
     {
@@ -3504,8 +3869,8 @@
    "effect": "+3% mining exp; -3% time between mining swings",
    "levelReq": null,
    "pathCost": 10,
-   "x": 174.4,
-   "y": 10.5,
+   "x": 174.5,
+   "y": 11.0,
    "id": "prospector-22",
    "stats": [
     {
@@ -3527,8 +3892,8 @@
    "effect": "Adds 5% to your pickaxe's double gem chance. Rocks never start a wild battle, so gems drop on 98% of breaks instead of 87%. -8% gem sell price.",
    "levelReq": 30,
    "pathCost": 11,
-   "x": 134.8,
-   "y": 85.2,
+   "x": 136.7,
+   "y": 83.8,
    "id": "prospector-23",
    "stats": [
     {
@@ -3552,8 +3917,8 @@
    "effect": "Wild battles from rocks 11% -> 22% of breaks, and those battles pay +50% mining exp. Gems 87% -> 76% of breaks.",
    "levelReq": 30,
    "pathCost": 13,
-   "x": 195,
-   "y": 12,
+   "x": 195.1,
+   "y": 12.0,
    "id": "prospector-24",
    "stats": [],
    "linkIndex": 186
@@ -3563,11 +3928,11 @@
    "branch": "Seeker",
    "type": "node",
    "cost": 1,
-   "effect": "+1% encounter rates; +1% shiny chance on wild Pokemon",
+   "effect": "+1% encounter rates; +1% shiny chance on wild and shop Pokemon",
    "levelReq": null,
    "pathCost": 1,
-   "x": 0.3,
-   "y": -51.3,
+   "x": 0.4,
+   "y": -50.3,
    "id": "seeker-01",
    "stats": [
     {
@@ -3582,19 +3947,19 @@
    "linkIndex": 187
   },
   {
-   "name": "Double Legendary Tokens",
+   "name": "Legendary Token Gain",
    "branch": "Seeker",
    "type": "node",
    "cost": 1,
-   "effect": "3% chance for double legendary tokens",
+   "effect": "+3% legendary token gain",
    "levelReq": null,
    "pathCost": 2,
-   "x": -14.1,
-   "y": -64.6,
+   "x": -13.9,
+   "y": -65.3,
    "id": "seeker-02",
    "stats": [
     {
-     "key": "double-legendary-tokens-chance",
+     "key": "legendary-token-gain",
      "value": 3.0
     }
    ],
@@ -3608,8 +3973,8 @@
    "effect": "+1% encounter rates",
    "levelReq": null,
    "pathCost": 2,
-   "x": -4.6,
-   "y": -66.4,
+   "x": -4.8,
+   "y": -66.7,
    "id": "seeker-03",
    "stats": [
     {
@@ -3624,11 +3989,11 @@
    "branch": "Seeker",
    "type": "node",
    "cost": 1,
-   "effect": "+1.2% shiny chance on wild Pokemon",
+   "effect": "+1.2% shiny chance on wild and shop Pokemon",
    "levelReq": null,
    "pathCost": 2,
-   "x": 4.9,
-   "y": -66.2,
+   "x": 5.0,
+   "y": -66.7,
    "id": "seeker-04",
    "stats": [
     {
@@ -3646,8 +4011,8 @@
    "effect": "+5 minutes on Honey and Shiny Lures you place",
    "levelReq": null,
    "pathCost": 2,
-   "x": 14.1,
-   "y": -65.1,
+   "x": 14.2,
+   "y": -65.3,
    "id": "seeker-05",
    "stats": [
     {
@@ -3658,19 +4023,19 @@
    "linkIndex": 191
   },
   {
-   "name": "Double Legendary Tokens",
+   "name": "Legendary Token Gain",
    "branch": "Seeker",
    "type": "node",
    "cost": 1,
-   "effect": "3% chance for double legendary tokens",
+   "effect": "+3% legendary token gain",
    "levelReq": null,
    "pathCost": 3,
-   "x": -18.1,
-   "y": -79.5,
+   "x": -18.5,
+   "y": -79.7,
    "id": "seeker-06",
    "stats": [
     {
-     "key": "double-legendary-tokens-chance",
+     "key": "legendary-token-gain",
      "value": 3.0
     }
    ],
@@ -3684,8 +4049,8 @@
    "effect": "+1% encounter rates",
    "levelReq": null,
    "pathCost": 3,
-   "x": -6.2,
-   "y": -81.5,
+   "x": -6.1,
+   "y": -81.0,
    "id": "seeker-07",
    "stats": [
     {
@@ -3700,11 +4065,11 @@
    "branch": "Seeker",
    "type": "node",
    "cost": 1,
-   "effect": "+1.2% shiny chance on wild Pokemon",
+   "effect": "+1.2% shiny chance on wild and shop Pokemon",
    "levelReq": null,
    "pathCost": 3,
-   "x": 6.2,
-   "y": -80.8,
+   "x": 6.3,
+   "y": -81.0,
    "id": "seeker-08",
    "stats": [
     {
@@ -3722,8 +4087,8 @@
    "effect": "+5 minutes on Honey and Shiny Lures you place",
    "levelReq": null,
    "pathCost": 3,
-   "x": 18.7,
-   "y": -79.5,
+   "x": 18.8,
+   "y": -79.7,
    "id": "seeker-09",
    "stats": [
     {
@@ -3734,19 +4099,19 @@
    "linkIndex": 195
   },
   {
-   "name": "Double Legendary Tokens",
+   "name": "Legendary Token Gain",
    "branch": "Seeker",
    "type": "node",
    "cost": 1,
-   "effect": "3% chance for double legendary tokens",
+   "effect": "+3% legendary token gain",
    "levelReq": null,
    "pathCost": 4,
-   "x": -22.7,
-   "y": -93.3,
+   "x": -23.1,
+   "y": -94.1,
    "id": "seeker-10",
    "stats": [
     {
-     "key": "double-legendary-tokens-chance",
+     "key": "legendary-token-gain",
      "value": 3.0
     }
    ],
@@ -3760,8 +4125,8 @@
    "effect": "+1% encounter rates",
    "levelReq": null,
    "pathCost": 4,
-   "x": -7.5,
-   "y": -95.7,
+   "x": -7.4,
+   "y": -96.1,
    "id": "seeker-11",
    "stats": [
     {
@@ -3776,10 +4141,10 @@
    "branch": "Seeker",
    "type": "node",
    "cost": 1,
-   "effect": "+1.2% shiny chance on wild Pokemon",
+   "effect": "+1.2% shiny chance on wild and shop Pokemon",
    "levelReq": null,
    "pathCost": 4,
-   "x": 8.2,
+   "x": 7.6,
    "y": -96.1,
    "id": "seeker-12",
    "stats": [
@@ -3798,8 +4163,8 @@
    "effect": "+5 minutes on Honey and Shiny Lures you place",
    "levelReq": null,
    "pathCost": 4,
-   "x": 23.3,
-   "y": -93.3,
+   "x": 22.7,
+   "y": -92.8,
    "id": "seeker-13",
    "stats": [
     {
@@ -3810,19 +4175,19 @@
    "linkIndex": 199
   },
   {
-   "name": "Double Legendary Tokens",
+   "name": "Legendary Token Gain",
    "branch": "Seeker",
    "type": "node",
    "cost": 1,
-   "effect": "3% chance for double legendary tokens",
+   "effect": "+3% legendary token gain",
    "levelReq": null,
    "pathCost": 5,
-   "x": -26.7,
-   "y": -107.5,
+   "x": -26.4,
+   "y": -108.5,
    "id": "seeker-14",
    "stats": [
     {
-     "key": "double-legendary-tokens-chance",
+     "key": "legendary-token-gain",
      "value": 3.0
     }
    ],
@@ -3836,8 +4201,8 @@
    "effect": "+1% encounter rates",
    "levelReq": null,
    "pathCost": 5,
-   "x": -8.9,
-   "y": -110.8,
+   "x": -8.8,
+   "y": -111.2,
    "id": "seeker-15",
    "stats": [
     {
@@ -3852,11 +4217,11 @@
    "branch": "Seeker",
    "type": "node",
    "cost": 1,
-   "effect": "+1.2% shiny chance on wild Pokemon",
+   "effect": "+1.2% shiny chance on wild and shop Pokemon",
    "levelReq": null,
    "pathCost": 5,
    "x": 8.9,
-   "y": -110.8,
+   "y": -111.2,
    "id": "seeker-16",
    "stats": [
     {
@@ -3867,19 +4232,19 @@
    "linkIndex": 202
   },
   {
-   "name": "Double Legendary Tokens",
+   "name": "Legendary Token Gain",
    "branch": "Seeker",
    "type": "node",
    "cost": 1,
-   "effect": "3% chance for double legendary tokens",
+   "effect": "+3% legendary token gain",
    "levelReq": null,
    "pathCost": 6,
-   "x": -30.2,
-   "y": -122.6,
+   "x": -30.4,
+   "y": -122.9,
    "id": "seeker-17",
    "stats": [
     {
-     "key": "double-legendary-tokens-chance",
+     "key": "legendary-token-gain",
      "value": 3.0
     }
    ],
@@ -3893,8 +4258,8 @@
    "effect": "+1% encounter rates",
    "levelReq": null,
    "pathCost": 6,
-   "x": -10.2,
-   "y": -125.9,
+   "x": -10.1,
+   "y": -126.2,
    "id": "seeker-18",
    "stats": [
     {
@@ -3909,11 +4274,11 @@
    "branch": "Seeker",
    "type": "node",
    "cost": 1,
-   "effect": "+1.2% shiny chance on wild Pokemon",
+   "effect": "+1.2% shiny chance on wild and shop Pokemon",
    "levelReq": null,
    "pathCost": 6,
    "x": 10.2,
-   "y": -125.9,
+   "y": -126.2,
    "id": "seeker-19",
    "stats": [
     {
@@ -3928,11 +4293,11 @@
    "branch": "Seeker",
    "type": "node",
    "cost": 1,
-   "effect": "+1.2% shiny chance on wild Pokemon",
+   "effect": "+1.2% shiny chance on wild and shop Pokemon",
    "levelReq": null,
    "pathCost": 7,
    "x": 11.5,
-   "y": -140.7,
+   "y": -141.3,
    "id": "seeker-20",
    "stats": [
     {
@@ -3947,15 +4312,15 @@
    "branch": "Seeker",
    "type": "node",
    "cost": 2,
-   "effect": "10% chance for double legendary tokens",
+   "effect": "+10% legendary token gain",
    "levelReq": null,
    "pathCost": 8,
-   "x": -33.9,
-   "y": -137.0,
+   "x": -33.6,
+   "y": -136.7,
    "id": "seeker-21",
    "stats": [
     {
-     "key": "double-legendary-tokens-chance",
+     "key": "legendary-token-gain",
      "value": 10.0
     }
    ],
@@ -3970,7 +4335,7 @@
    "levelReq": null,
    "pathCost": 8,
    "x": -11.4,
-   "y": -141.0,
+   "y": -140.6,
    "id": "seeker-22",
    "stats": [
     {
@@ -3985,11 +4350,11 @@
    "branch": "Seeker",
    "type": "node",
    "cost": 2,
-   "effect": "+2.5% shiny chance on wild Pokemon",
+   "effect": "+2.5% shiny chance on wild and shop Pokemon",
    "levelReq": null,
    "pathCost": 9,
    "x": 12.8,
-   "y": -155.4,
+   "y": -155.0,
    "id": "seeker-23",
    "stats": [
     {
@@ -4000,19 +4365,38 @@
    "linkIndex": 209
   },
   {
-   "name": "Double Legendary Tokens",
+   "name": "Feather Drops",
+   "branch": "Seeker",
+   "type": "node",
+   "cost": 1,
+   "effect": "+25% feather drop chance",
+   "levelReq": null,
+   "pathCost": 9,
+   "x": -25.1,
+   "y": -153.0,
+   "id": "seeker-51",
+   "stats": [
+    {
+     "key": "feather-drop-chance",
+     "value": 25.0
+    }
+   ],
+   "linkIndex": 279
+  },
+  {
+   "name": "Legendary Token Gain",
    "branch": "Seeker",
    "type": "node",
    "cost": 2,
-   "effect": "3% chance for double legendary tokens",
+   "effect": "+3% legendary token gain",
    "levelReq": null,
    "pathCost": 10,
-   "x": -37.4,
-   "y": -151.5,
+   "x": -37.6,
+   "y": -152.4,
    "id": "seeker-24",
    "stats": [
     {
-     "key": "double-legendary-tokens-chance",
+     "key": "legendary-token-gain",
      "value": 3.0
     }
    ],
@@ -4026,8 +4410,8 @@
    "effect": "+1% encounter rates",
    "levelReq": null,
    "pathCost": 10,
-   "x": -12.2,
-   "y": -155.4,
+   "x": -12.7,
+   "y": -156.3,
    "id": "seeker-25",
    "stats": [
     {
@@ -4038,6 +4422,44 @@
    "linkIndex": 211
   },
   {
+   "name": "Shop Shiny Chance",
+   "branch": "Seeker",
+   "type": "node",
+   "cost": 1,
+   "effect": "+5% shiny chance on shop Pokemon",
+   "levelReq": null,
+   "pathCost": 10,
+   "x": 27.2,
+   "y": -168.1,
+   "id": "seeker-52",
+   "stats": [
+    {
+     "key": "shiny-chance-on-shop-pokemon",
+     "value": 5.0
+    }
+   ],
+   "linkIndex": 280
+  },
+  {
+   "name": "Feather Drops",
+   "branch": "Seeker",
+   "type": "node",
+   "cost": 1,
+   "effect": "+25% feather drop chance",
+   "levelReq": null,
+   "pathCost": 10,
+   "x": -27.1,
+   "y": -166.1,
+   "id": "seeker-53",
+   "stats": [
+    {
+     "key": "feather-drop-chance",
+     "value": 25.0
+    }
+   ],
+   "linkIndex": 281
+  },
+  {
    "name": "Sweet Scent",
    "branch": "Seeker",
    "type": "skill",
@@ -4045,8 +4467,8 @@
    "effect": "+15% encounter rates for 10 minutes. Cooldown 1 h.",
    "levelReq": null,
    "pathCost": 11,
-   "x": 0.3,
-   "y": -160.0,
+   "x": -0.3,
+   "y": -159.6,
    "id": "seeker-26",
    "stats": [],
    "linkIndex": 212
@@ -4056,11 +4478,11 @@
    "branch": "Seeker",
    "type": "node",
    "cost": 2,
-   "effect": "+1.2% shiny chance on wild Pokemon",
+   "effect": "+1.2% shiny chance on wild and shop Pokemon",
    "levelReq": null,
    "pathCost": 11,
    "x": 14.1,
-   "y": -170.8,
+   "y": -171.3,
    "id": "seeker-27",
    "stats": [
     {
@@ -4071,19 +4493,57 @@
    "linkIndex": 213
   },
   {
-   "name": "Double Legendary Tokens",
+   "name": "Shop Shiny Chance",
+   "branch": "Seeker",
+   "type": "node",
+   "cost": 1,
+   "effect": "+5% shiny chance on shop Pokemon",
+   "levelReq": null,
+   "pathCost": 11,
+   "x": 29.8,
+   "y": -181.2,
+   "id": "seeker-54",
+   "stats": [
+    {
+     "key": "shiny-chance-on-shop-pokemon",
+     "value": 5.0
+    }
+   ],
+   "linkIndex": 282
+  },
+  {
+   "name": "Plumage",
+   "branch": "Seeker",
+   "type": "node",
+   "cost": 1,
+   "effect": "+50% feather drop chance",
+   "levelReq": null,
+   "pathCost": 11,
+   "x": -29.1,
+   "y": -178.5,
+   "id": "seeker-55",
+   "stats": [
+    {
+     "key": "feather-drop-chance",
+     "value": 50.0
+    }
+   ],
+   "linkIndex": 283
+  },
+  {
+   "name": "Legendary Token Gain",
    "branch": "Seeker",
    "type": "node",
    "cost": 2,
-   "effect": "3% chance for double legendary tokens",
+   "effect": "+3% legendary token gain",
    "levelReq": null,
    "pathCost": 12,
-   "x": -41.1,
-   "y": -166.1,
+   "x": -40.8,
+   "y": -166.8,
    "id": "seeker-28",
    "stats": [
     {
-     "key": "double-legendary-tokens-chance",
+     "key": "legendary-token-gain",
      "value": 3.0
     }
    ],
@@ -4097,8 +4557,8 @@
    "effect": "+1% encounter rates",
    "levelReq": null,
    "pathCost": 12,
-   "x": -13.6,
-   "y": -170.5,
+   "x": -14.0,
+   "y": -171.3,
    "id": "seeker-29",
    "stats": [
     {
@@ -4109,6 +4569,25 @@
    "linkIndex": 215
   },
   {
+   "name": "Window Shopper",
+   "branch": "Seeker",
+   "type": "node",
+   "cost": 1,
+   "effect": "+10% shiny chance on shop Pokemon",
+   "levelReq": null,
+   "pathCost": 12,
+   "x": 31.8,
+   "y": -193.6,
+   "id": "seeker-56",
+   "stats": [
+    {
+     "key": "shiny-chance-on-shop-pokemon",
+     "value": 10.0
+    }
+   ],
+   "linkIndex": 284
+  },
+  {
    "name": "Lingering Scent",
    "branch": "Seeker",
    "type": "node",
@@ -4116,8 +4595,8 @@
    "effect": "+5 minutes of Sweet Scent",
    "levelReq": null,
    "pathCost": 13,
-   "x": 0.3,
-   "y": -173.8,
+   "x": 0.4,
+   "y": -173.3,
    "id": "seeker-30",
    "stats": [
     {
@@ -4132,11 +4611,11 @@
    "branch": "Seeker",
    "type": "node",
    "cost": 2,
-   "effect": "+1.2% shiny chance on wild Pokemon",
+   "effect": "+1.2% shiny chance on wild and shop Pokemon",
    "levelReq": null,
    "pathCost": 13,
    "x": 15.4,
-   "y": -185.6,
+   "y": -186.4,
    "id": "seeker-31",
    "stats": [
     {
@@ -4147,19 +4626,19 @@
    "linkIndex": 217
   },
   {
-   "name": "Double Legendary Tokens",
+   "name": "Legendary Token Gain",
    "branch": "Seeker",
    "type": "node",
    "cost": 2,
-   "effect": "3% chance for double legendary tokens",
+   "effect": "+3% legendary token gain",
    "levelReq": null,
    "pathCost": 14,
-   "x": -45.0,
-   "y": -181.0,
+   "x": -44.8,
+   "y": -181.2,
    "id": "seeker-32",
    "stats": [
     {
-     "key": "double-legendary-tokens-chance",
+     "key": "legendary-token-gain",
      "value": 3.0
     }
    ],
@@ -4173,8 +4652,8 @@
    "effect": "+1% encounter rates",
    "levelReq": null,
    "pathCost": 14,
-   "x": -14.9,
-   "y": -185.6,
+   "x": -14.7,
+   "y": -186.4,
    "id": "seeker-33",
    "stats": [
     {
@@ -4192,8 +4671,8 @@
    "effect": "-25% Sweet Scent cooldown",
    "levelReq": null,
    "pathCost": 15,
-   "x": 0.3,
-   "y": -187.5,
+   "x": -0.3,
+   "y": -187.0,
    "id": "seeker-34",
    "stats": [
     {
@@ -4208,11 +4687,11 @@
    "branch": "Seeker",
    "type": "node",
    "cost": 2,
-   "effect": "+1.2% shiny chance on wild Pokemon",
+   "effect": "+1.2% shiny chance on wild and shop Pokemon",
    "levelReq": null,
    "pathCost": 15,
-   "x": 16,
-   "y": -201,
+   "x": 16.1,
+   "y": -200.8,
    "id": "seeker-35",
    "stats": [
     {
@@ -4223,19 +4702,19 @@
    "linkIndex": 221
   },
   {
-   "name": "Double Legendary Tokens",
+   "name": "Legendary Token Gain",
    "branch": "Seeker",
    "type": "node",
    "cost": 2,
-   "effect": "3% chance for double legendary tokens",
+   "effect": "+3% legendary token gain",
    "levelReq": null,
    "pathCost": 16,
-   "x": -48.3,
-   "y": -195.4,
+   "x": -48.0,
+   "y": -195.5,
    "id": "seeker-36",
    "stats": [
     {
-     "key": "double-legendary-tokens-chance",
+     "key": "legendary-token-gain",
      "value": 3.0
     }
    ],
@@ -4249,8 +4728,8 @@
    "effect": "+1% encounter rates",
    "levelReq": null,
    "pathCost": 16,
-   "x": -16,
-   "y": -201,
+   "x": -16.0,
+   "y": -200.8,
    "id": "seeker-37",
    "stats": [
     {
@@ -4265,11 +4744,11 @@
    "branch": "Seeker",
    "type": "node",
    "cost": 1,
-   "effect": "When you use Sweet Scent, party members on your map who fought a wild Pokemon in the last 2 minutes get it too. It starts their own Sweet Scent cooldown and skips anyone whose cooldown is running.",
+   "effect": "When you use Sweet Scent, party members on your map who fought a wild Pokemon in the last 2 minutes get it too, unless their own Sweet Scent is on cooldown. It starts that cooldown.",
    "levelReq": 30,
    "pathCost": 16,
-   "x": 0,
-   "y": -201,
+   "x": -0.3,
+   "y": -200.8,
    "id": "seeker-38",
    "stats": [],
    "linkIndex": 224
@@ -4279,11 +4758,11 @@
    "branch": "Seeker",
    "type": "node",
    "cost": 2,
-   "effect": "+1.2% shiny chance on wild Pokemon",
+   "effect": "+1.2% shiny chance on wild and shop Pokemon",
    "levelReq": null,
    "pathCost": 17,
-   "x": 17,
-   "y": -216,
+   "x": 17.4,
+   "y": -215.8,
    "id": "seeker-39",
    "stats": [
     {
@@ -4294,19 +4773,19 @@
    "linkIndex": 225
   },
   {
-   "name": "Double Legendary Tokens",
+   "name": "Legendary Token Gain",
    "branch": "Seeker",
    "type": "node",
    "cost": 2,
-   "effect": "3% chance for double legendary tokens",
+   "effect": "+3% legendary token gain",
    "levelReq": null,
    "pathCost": 18,
-   "x": -52,
-   "y": -211,
+   "x": -52.0,
+   "y": -210.6,
    "id": "seeker-40",
    "stats": [
     {
-     "key": "double-legendary-tokens-chance",
+     "key": "legendary-token-gain",
      "value": 3.0
     }
    ],
@@ -4320,8 +4799,8 @@
    "effect": "+1% encounter rates",
    "levelReq": null,
    "pathCost": 18,
-   "x": -17,
-   "y": -216,
+   "x": -17.3,
+   "y": -215.8,
    "id": "seeker-41",
    "stats": [
     {
@@ -4336,11 +4815,11 @@
    "branch": "Seeker",
    "type": "node",
    "cost": 2,
-   "effect": "+1.2% shiny chance on wild Pokemon",
+   "effect": "+1.2% shiny chance on wild and shop Pokemon",
    "levelReq": null,
    "pathCost": 19,
-   "x": 19,
-   "y": -231,
+   "x": 18.7,
+   "y": -230.9,
    "id": "seeker-42",
    "stats": [
     {
@@ -4355,15 +4834,15 @@
    "branch": "Seeker",
    "type": "node",
    "cost": 2,
-   "effect": "10% chance for double legendary tokens",
+   "effect": "+10% legendary token gain",
    "levelReq": null,
    "pathCost": 20,
-   "x": -56,
-   "y": -225,
+   "x": -55.2,
+   "y": -224.3,
    "id": "seeker-43",
    "stats": [
     {
-     "key": "double-legendary-tokens-chance",
+     "key": "legendary-token-gain",
      "value": 10.0
     }
    ],
@@ -4377,8 +4856,8 @@
    "effect": "+2% encounter rates",
    "levelReq": null,
    "pathCost": 20,
-   "x": -19,
-   "y": -231,
+   "x": -18.6,
+   "y": -230.2,
    "id": "seeker-44",
    "stats": [
     {
@@ -4393,11 +4872,11 @@
    "branch": "Seeker",
    "type": "node",
    "cost": 2,
-   "effect": "+1.2% shiny chance on wild Pokemon",
+   "effect": "+1.2% shiny chance on wild and shop Pokemon",
    "levelReq": null,
    "pathCost": 21,
-   "x": 20,
-   "y": -246,
+   "x": 20.0,
+   "y": -245.9,
    "id": "seeker-45",
    "stats": [
     {
@@ -4412,11 +4891,11 @@
    "branch": "Seeker",
    "type": "keystone",
    "cost": 2,
-   "effect": "+6% encounter rates. -15% shiny chance.",
+   "effect": "+6% encounter rates. -10% catch rate.",
    "levelReq": 30,
    "pathCost": 22,
-   "x": -21,
-   "y": -252,
+   "x": -20.2,
+   "y": -252.1,
    "id": "seeker-46",
    "stats": [
     {
@@ -4425,8 +4904,8 @@
      "keystone": true
     },
     {
-     "key": "shiny-chance-on-wild-pokemon",
-     "value": -15,
+     "key": "catch-rate",
+     "value": -10,
      "keystone": true
     }
    ],
@@ -4437,21 +4916,21 @@
    "branch": "Seeker",
    "type": "keystone",
    "cost": 3,
-   "effect": "+25% chance for double legendary tokens. -15% shiny chance.",
+   "effect": "+25% legendary token gain. -10% money from wild battles.",
    "levelReq": 30,
    "pathCost": 23,
-   "x": -61,
-   "y": -246,
+   "x": -60.8,
+   "y": -245.6,
    "id": "seeker-47",
    "stats": [
     {
-     "key": "double-legendary-tokens-chance",
+     "key": "legendary-token-gain",
      "value": 25,
      "keystone": true
     },
     {
-     "key": "shiny-chance-on-wild-pokemon",
-     "value": -15,
+     "key": "money-from-wild-battles",
+     "value": -10,
      "keystone": true
     }
    ],
@@ -4462,11 +4941,11 @@
    "branch": "Seeker",
    "type": "node",
    "cost": 2,
-   "effect": "+2.1% shiny chance on wild Pokemon",
+   "effect": "+2.1% shiny chance on wild and shop Pokemon",
    "levelReq": null,
    "pathCost": 23,
-   "x": 21,
-   "y": -260,
+   "x": 20.7,
+   "y": -260.3,
    "id": "seeker-48",
    "stats": [
     {
@@ -4481,11 +4960,11 @@
    "branch": "Seeker",
    "type": "keystone",
    "cost": 2,
-   "effect": "+10% shiny chance on wild Pokemon. -20% encounter rates.",
+   "effect": "+10% shiny chance on wild and shop Pokemon. -20% encounter rates.",
    "levelReq": 30,
    "pathCost": 25,
-   "x": 23,
-   "y": -281,
+   "x": 22.9,
+   "y": -281.6,
    "id": "seeker-49",
    "stats": [
     {
@@ -4509,8 +4988,8 @@
    "effect": "Synchronize always works on shiny Pokemon.",
    "levelReq": 50,
    "pathCost": 28,
-   "x": 47,
-   "y": -271,
+   "x": 44.9,
+   "y": -270.8,
    "id": "seeker-50",
    "stats": [],
    "linkIndex": 236
@@ -4523,8 +5002,8 @@
    "effect": "+2% Pokemon exp",
    "levelReq": null,
    "pathCost": 1,
-   "x": -47.7,
-   "y": 14.2,
+   "x": -48.0,
+   "y": 15.1,
    "id": "trainer-01",
    "stats": [
     {
@@ -4543,7 +5022,7 @@
    "levelReq": null,
    "pathCost": 2,
    "x": -55.8,
-   "y": 31.7,
+   "y": 31.5,
    "id": "trainer-02",
    "stats": [
     {
@@ -4558,11 +5037,11 @@
    "branch": "Trainer",
    "type": "node",
    "cost": 1,
-   "effect": "+1 to every EV a wild Pokemon you knock out gives, before a Macho Brace or Gold Effort Brace doubles it.",
+   "effect": "+1 to every EV a wild Pokemon you knock out gives.",
    "levelReq": null,
    "pathCost": 2,
-   "x": -60.3,
-   "y": 23.3,
+   "x": -60.4,
+   "y": 23.6,
    "id": "trainer-03",
    "stats": [
     {
@@ -4580,8 +5059,8 @@
    "effect": "+3% Pokemon exp from trainer battles",
    "levelReq": null,
    "pathCost": 2,
-   "x": -61.6,
-   "y": 14.4,
+   "x": -63.0,
+   "y": 13.8,
    "id": "trainer-04",
    "stats": [
     {
@@ -4599,8 +5078,8 @@
    "effect": "+20% money and Pokemon exp from gym leaders and the Elite Four",
    "levelReq": null,
    "pathCost": 2,
-   "x": -64.9,
-   "y": 4.9,
+   "x": -65.0,
+   "y": 4.6,
    "id": "trainer-05",
    "stats": [
     {
@@ -4618,8 +5097,8 @@
    "effect": "+1.5% Pokemon exp",
    "levelReq": null,
    "pathCost": 3,
-   "x": -68.5,
-   "y": 40.2,
+   "x": -68.2,
+   "y": 40.0,
    "id": "trainer-06",
    "stats": [
     {
@@ -4634,11 +5113,11 @@
    "branch": "Trainer",
    "type": "node",
    "cost": 1,
-   "effect": "Adds 2% to the part of a battle's exp your Exp Share holders get (50% base, 75% with Exp Share (Enhanced))",
+   "effect": "Adds 2% to what Exp Share holders get of a battle's exp (50%, or 75% with Exp Share (Enhanced))",
    "levelReq": null,
    "pathCost": 3,
    "x": -74.1,
-   "y": 29.5,
+   "y": 28.8,
    "id": "trainer-07",
    "stats": [
     {
@@ -4656,8 +5135,8 @@
    "effect": "+3% Pokemon exp from trainer battles",
    "levelReq": null,
    "pathCost": 3,
-   "x": -78.0,
-   "y": 17.7,
+   "x": -78.1,
+   "y": 17.1,
    "id": "trainer-08",
    "stats": [
     {
@@ -4676,7 +5155,7 @@
    "levelReq": null,
    "pathCost": 4,
    "x": -80.7,
-   "y": 49.2,
+   "y": 49.1,
    "id": "trainer-09",
    "stats": [
     {
@@ -4691,7 +5170,7 @@
    "branch": "Trainer",
    "type": "node",
    "cost": 1,
-   "effect": "Adds 2% to the part of a battle's exp your Exp Share holders get (50% base, 75% with Exp Share (Enhanced))",
+   "effect": "Adds 2% to what Exp Share holders get of a battle's exp (50%, or 75% with Exp Share (Enhanced))",
    "levelReq": null,
    "pathCost": 4,
    "x": -87.9,
@@ -4713,8 +5192,8 @@
    "effect": "+30% money and Pokemon exp from gym leaders and the Elite Four; -20% gym leader and Elite Four rematch time",
    "levelReq": null,
    "pathCost": 4,
-   "x": -80.0,
-   "y": 5.2,
+   "x": -79.4,
+   "y": 6.0,
    "id": "trainer-11",
    "stats": [
     {
@@ -4736,7 +5215,7 @@
    "effect": "+1.5% Pokemon exp",
    "levelReq": null,
    "pathCost": 5,
-   "x": -93.6,
+   "x": -93.1,
    "y": 57.0,
    "id": "trainer-12",
    "stats": [
@@ -4752,11 +5231,11 @@
    "branch": "Trainer",
    "type": "node",
    "cost": 1,
-   "effect": "Adds 2% to the part of a battle's exp your Exp Share holders get (50% base, 75% with Exp Share (Enhanced))",
+   "effect": "Adds 2% to what Exp Share holders get of a battle's exp (50%, or 75% with Exp Share (Enhanced))",
    "levelReq": null,
    "pathCost": 5,
    "x": -101.6,
-   "y": 41.3,
+   "y": 41.9,
    "id": "trainer-13",
    "stats": [
     {
@@ -4771,10 +5250,10 @@
    "branch": "Trainer",
    "type": "node",
    "cost": 2,
-   "effect": "+4% Pokemon exp from trainer battles; +10% money from trainer battles",
+   "effect": "+4% Pokemon exp from trainer battles; +10% money from gym leaders and the Elite Four",
    "levelReq": null,
    "pathCost": 5,
-   "x": -92.5,
+   "x": -93.1,
    "y": 21.0,
    "id": "trainer-14",
    "stats": [
@@ -4783,7 +5262,7 @@
      "value": 4.0
     },
     {
-     "key": "money-from-trainer-battles",
+     "key": "money-from-gym-leaders-and-elite-four",
      "value": 10.0
     }
    ],
@@ -4797,8 +5276,8 @@
    "effect": "+1.5% Pokemon exp",
    "levelReq": null,
    "pathCost": 6,
-   "x": -106.2,
-   "y": 64.9,
+   "x": -105.7,
+   "y": 64.6,
    "id": "trainer-15",
    "stats": [
     {
@@ -4813,29 +5292,29 @@
    "branch": "Trainer",
    "type": "node",
    "cost": 1,
-   "effect": "Party members on your map below trainer level 50, and below yours, get +25% trainer exp from wild battles while you're fighting wild Pokemon there too.",
+   "effect": "Party members on your map under trainer level 50 and under yours get +25% trainer exp from wild battles while you battle wild Pokemon there too.",
    "levelReq": 30,
    "pathCost": 6,
-   "x": -115,
-   "y": 47,
+   "x": -114.0,
+   "y": 46.5,
    "id": "trainer-16",
    "stats": [],
    "linkIndex": 252
   },
   {
-   "name": "Trainer Money",
+   "name": "Gym Money",
    "branch": "Trainer",
    "type": "node",
    "cost": 1,
-   "effect": "+5% money from trainer battles",
+   "effect": "+5% money from gym leaders and the Elite Four",
    "levelReq": null,
    "pathCost": 6,
-   "x": -107.2,
-   "y": 24.3,
+   "x": -106.8,
+   "y": 23.6,
    "id": "trainer-17",
    "stats": [
     {
-     "key": "money-from-trainer-battles",
+     "key": "money-from-gym-leaders-and-elite-four",
      "value": 5.0
     }
    ],
@@ -4846,11 +5325,11 @@
    "branch": "Trainer",
    "type": "skill",
    "cost": 2,
-   "effect": "For 20 minutes, gym leaders and the Elite Four have no rematch wait and pay +50% money and Pokemon exp. Cooldown 2 h.",
+   "effect": "For 20 minutes, gym leaders and the Elite Four can be rematched every 5 minutes and pay +50% money and Pokemon exp. Cooldown 2 h.",
    "levelReq": null,
    "pathCost": 6,
    "x": -99.0,
-   "y": 5.9,
+   "y": 6.6,
    "id": "trainer-18",
    "stats": [],
    "linkIndex": 254
@@ -4863,8 +5342,8 @@
    "effect": "+1.5% Pokemon exp",
    "levelReq": null,
    "pathCost": 7,
-   "x": -118.7,
-   "y": 72.8,
+   "x": -118.8,
+   "y": 72.4,
    "id": "trainer-19",
    "stats": [
     {
@@ -4879,15 +5358,15 @@
    "branch": "Trainer",
    "type": "node",
    "cost": 1,
-   "effect": "+5% money from trainer battles",
+   "effect": "+5% money from gym leaders and the Elite Four",
    "levelReq": null,
    "pathCost": 7,
-   "x": -121.8,
-   "y": 27.5,
+   "x": -121.9,
+   "y": 28.2,
    "id": "trainer-20",
    "stats": [
     {
-     "key": "money-from-trainer-battles",
+     "key": "money-from-gym-leaders-and-elite-four",
      "value": 5.0
     }
    ],
@@ -4902,7 +5381,7 @@
    "levelReq": null,
    "pathCost": 7,
    "x": -118.0,
-   "y": 7.2,
+   "y": 7.3,
    "id": "trainer-21",
    "stats": [
     {
@@ -4920,8 +5399,8 @@
    "effect": "+3% Pokemon exp",
    "levelReq": null,
    "pathCost": 8,
-   "x": -131.8,
-   "y": 80.7,
+   "x": -131.9,
+   "y": 80.9,
    "id": "trainer-22",
    "stats": [
     {
@@ -4940,7 +5419,7 @@
    "levelReq": null,
    "pathCost": 9,
    "x": -144.3,
-   "y": 89.2,
+   "y": 89.4,
    "id": "trainer-23",
    "stats": [
     {
@@ -4958,8 +5437,8 @@
    "effect": "If every Pokemon in your party shares a type: +10% Pokemon exp from every battle and +15% money from trainer battles. Otherwise -10% Pokemon exp.",
    "levelReq": 30,
    "pathCost": 12,
-   "x": -161.3,
-   "y": 101.0,
+   "x": -162.3,
+   "y": 99.6,
    "id": "trainer-24",
    "stats": [],
    "linkIndex": 260
@@ -5011,6 +5490,10 @@
    "angler-11"
   ],
   [
+   "angler-06",
+   "bridge-06"
+  ],
+  [
    "angler-07",
    "angler-08"
   ],
@@ -5033,6 +5516,10 @@
   [
    "angler-10",
    "angler-15"
+  ],
+  [
+   "angler-10",
+   "bridge-09"
   ],
   [
    "angler-12",
@@ -5115,12 +5602,20 @@
    "battler-08"
   ],
   [
+   "battler-05",
+   "bridge-08"
+  ],
+  [
    "battler-06",
    "battler-09"
   ],
   [
    "battler-07",
    "battler-10"
+  ],
+  [
+   "battler-07",
+   "bridge-07"
   ],
   [
    "battler-08",
@@ -5147,6 +5642,10 @@
    "battler-16"
   ],
   [
+   "battler-14",
+   "trainer-21"
+  ],
+  [
    "breeder-01",
    "breeder-02"
   ],
@@ -5167,8 +5666,16 @@
    "breeder-05"
   ],
   [
+   "breeder-03",
+   "bridge-01"
+  ],
+  [
    "breeder-04",
    "breeder-07"
+  ],
+  [
+   "breeder-04",
+   "bridge-02"
   ],
   [
    "breeder-05",
@@ -5193,6 +5700,54 @@
   [
    "breeder-11",
    "breeder-12"
+  ],
+  [
+   "bridge-01",
+   "trainer-06"
+  ],
+  [
+   "bridge-02",
+   "explorer-04"
+  ],
+  [
+   "bridge-03",
+   "explorer-08"
+  ],
+  [
+   "bridge-03",
+   "fortune-13"
+  ],
+  [
+   "bridge-04",
+   "hunter-11"
+  ],
+  [
+   "bridge-04",
+   "seeker-06"
+  ],
+  [
+   "bridge-05",
+   "collector-07"
+  ],
+  [
+   "bridge-05",
+   "seeker-09"
+  ],
+  [
+   "bridge-06",
+   "collector-10"
+  ],
+  [
+   "bridge-08",
+   "trainer-11"
+  ],
+  [
+   "bridge-09",
+   "prospector-05"
+  ],
+  [
+   "bridge-10",
+   "prospector-10"
   ],
   [
    "collector-01",
@@ -5229,6 +5784,10 @@
   [
    "collector-04",
    "collector-13"
+  ],
+  [
+   "collector-04",
+   "collector-26"
   ],
   [
    "collector-05",
@@ -5312,6 +5871,10 @@
   ],
   [
    "explorer-01",
+   "explorer-08"
+  ],
+  [
+   "explorer-01",
    "root"
   ],
   [
@@ -5325,10 +5888,6 @@
   [
    "explorer-04",
    "explorer-07"
-  ],
-  [
-   "explorer-05",
-   "explorer-08"
   ],
   [
    "explorer-05",
@@ -5427,10 +5986,6 @@
    "fortune-12"
   ],
   [
-   "fortune-09",
-   "fortune-13"
-  ],
-  [
    "fortune-10",
    "fortune-14"
   ],
@@ -5452,27 +6007,51 @@
   ],
   [
    "fortune-16",
-   "fortune-19"
+   "fortune-17"
+  ],
+  [
+   "fortune-16",
+   "fortune-29"
   ],
   [
    "fortune-17",
-   "fortune-20"
+   "fortune-30"
   ],
   [
    "fortune-19",
-   "fortune-21"
+   "fortune-27"
+  ],
+  [
+   "fortune-19",
+   "fortune-31"
   ],
   [
    "fortune-20",
-   "fortune-22"
+   "fortune-28"
+  ],
+  [
+   "fortune-20",
+   "fortune-32"
   ],
   [
    "fortune-21",
    "fortune-23"
   ],
   [
+   "fortune-21",
+   "fortune-29"
+  ],
+  [
+   "fortune-21",
+   "prospector-23"
+  ],
+  [
    "fortune-22",
    "fortune-24"
+  ],
+  [
+   "fortune-22",
+   "fortune-30"
   ],
   [
    "fortune-23",
@@ -5491,20 +6070,16 @@
    "fortune-28"
   ],
   [
-   "fortune-27",
-   "fortune-29"
-  ],
-  [
-   "fortune-28",
-   "fortune-30"
-  ],
-  [
    "fortune-29",
-   "fortune-31"
+   "fortune-35"
   ],
   [
    "fortune-30",
-   "fortune-32"
+   "fortune-36"
+  ],
+  [
+   "fortune-30",
+   "fortune-37"
   ],
   [
    "fortune-31",
@@ -5513,6 +6088,22 @@
   [
    "fortune-32",
    "fortune-34"
+  ],
+  [
+   "fortune-35",
+   "fortune-38"
+  ],
+  [
+   "fortune-36",
+   "fortune-39"
+  ],
+  [
+   "fortune-37",
+   "fortune-40"
+  ],
+  [
+   "fortune-38",
+   "fortune-41"
   ],
   [
    "hunter-01",
@@ -5623,6 +6214,14 @@
    "hunter-25"
   ],
   [
+   "hunter-20",
+   "hunter-26"
+  ],
+  [
+   "hunter-21",
+   "hunter-22"
+  ],
+  [
    "hunter-21",
    "hunter-26"
   ],
@@ -5633,6 +6232,10 @@
   [
    "hunter-23",
    "hunter-24"
+  ],
+  [
+   "hunter-23",
+   "hunter-25"
   ],
   [
    "hunter-24",
@@ -5653,6 +6256,10 @@
   [
    "hunter-31",
    "hunter-32"
+  ],
+  [
+   "hunter-32",
+   "seeker-28"
   ],
   [
    "prospector-01",
@@ -5867,6 +6474,10 @@
    "seeker-24"
   ],
   [
+   "seeker-21",
+   "seeker-51"
+  ],
+  [
    "seeker-22",
    "seeker-25"
   ],
@@ -5877,6 +6488,10 @@
   [
    "seeker-23",
    "seeker-27"
+  ],
+  [
+   "seeker-23",
+   "seeker-52"
   ],
   [
    "seeker-24",
@@ -5940,10 +6555,18 @@
   ],
   [
    "seeker-40",
+   "seeker-41"
+  ],
+  [
+   "seeker-40",
    "seeker-43"
   ],
   [
    "seeker-41",
+   "seeker-44"
+  ],
+  [
+   "seeker-42",
    "seeker-44"
   ],
   [
@@ -5969,6 +6592,22 @@
   [
    "seeker-48",
    "seeker-50"
+  ],
+  [
+   "seeker-51",
+   "seeker-53"
+  ],
+  [
+   "seeker-52",
+   "seeker-54"
+  ],
+  [
+   "seeker-53",
+   "seeker-55"
+  ],
+  [
+   "seeker-54",
+   "seeker-56"
   ],
   [
    "trainer-01",
@@ -6084,21 +6723,21 @@
    "label": "Bounty chance",
    "unit": "%",
    "max": 50.0,
-   "capSource": "confirmed in game"
+   "capSource": "confirmed in game (1.0.52), unchanged"
   },
   {
    "key": "catch-rate",
    "label": "Catch rate",
    "unit": "%",
    "max": 5.0,
-   "capSource": "confirmed in game"
+   "capSource": "confirmed in game (1.0.52), unchanged"
   },
   {
    "key": "catch-rate-on-extremely-rare-elite-and-legendary",
    "label": "Catch rate on Extremely Rare, elite and legendary",
    "unit": "%",
    "max": 25.0,
-   "capSource": "confirmed in game"
+   "capSource": "confirmed in game (1.0.52), unchanged"
   },
   {
    "key": "chance-a-kill-or-catch-counts-twice-contracts",
@@ -6111,70 +6750,63 @@
    "key": "chance-per-bred-iv-to-roll-twice",
    "label": "Chance per bred IV to roll twice",
    "unit": "%",
-   "max": 20.0,
-   "capSource": "confirmed in game"
+   "max": 23.0,
+   "capSource": "sum of all nodes"
   },
   {
    "key": "chance-to-break-the-rock-per-swing",
    "label": "Chance to break the rock per swing",
    "unit": "%",
    "max": 3.0,
-   "capSource": "confirmed in game"
+   "capSource": "confirmed in game (1.0.52), unchanged"
   },
   {
    "key": "chance-to-keep-iv-powder-or-everstone",
    "label": "Chance to keep IV Powder or Everstone",
    "unit": "%",
-   "max": 20.0,
-   "capSource": "confirmed in game"
+   "max": 23.0,
+   "capSource": "sum of all nodes"
   },
   {
    "key": "contract-cancel-and-block-costs-reduction",
    "label": "Contract cancel and block costs (reduction)",
    "unit": "%",
    "max": 50.0,
-   "capSource": "confirmed in game"
+   "capSource": "confirmed in game (1.0.52), unchanged"
   },
   {
    "key": "dig-cooldown-reduction",
    "label": "Dig cooldown (reduction)",
    "unit": "%",
-   "max": 50.0,
-   "capSource": "confirmed in game"
-  },
-  {
-   "key": "double-legendary-tokens-chance",
-   "label": "Double Legendary Tokens chance",
-   "unit": "%",
-   "max": 50.0,
-   "capSource": "confirmed in game"
+   "max": 80.0,
+   "capSource": "sum of all nodes"
   },
   {
    "key": "double-pvp-tokens-chance",
    "label": "Double PvP Tokens chance",
    "unit": "%",
-   "max": 20.0,
-   "capSource": "confirmed in game"
+   "max": 22.0,
+   "capSource": "sum of all nodes"
   },
   {
    "key": "double-tower-tokens-chance",
    "label": "Double Tower Tokens chance",
    "unit": "%",
-   "max": 15.0,
-   "capSource": "confirmed in game"
+   "max": 17.0,
+   "capSource": "sum of all nodes"
   },
   {
    "key": "drop-chance",
    "label": "Drop chance",
    "unit": "%",
    "max": 15.0,
-   "capSource": "confirmed in game"
+   "capSource": "confirmed in game (1.0.52), unchanged"
   },
   {
    "key": "drop-chance-on-completed-maps",
    "label": "Drop chance on completed maps",
    "unit": "%",
-   "max": 12.0,
+   "max": 6.0,
    "capSource": "sum of all nodes"
   },
   {
@@ -6182,28 +6814,21 @@
    "label": "Drop chance on fished Pokemon",
    "unit": "%",
    "max": 10.0,
-   "capSource": "confirmed in game"
+   "capSource": "confirmed in game (1.0.52), unchanged"
   },
   {
    "key": "elite-chance",
    "label": "Elite chance",
    "unit": "%",
-   "max": 25.0,
-   "capSource": "confirmed in game"
+   "max": 27.0,
+   "capSource": "sum of all nodes"
   },
   {
    "key": "encounter-rates",
    "label": "Encounter rates",
    "unit": "%",
-   "max": 15.0,
-   "capSource": "confirmed in game"
-  },
-  {
-   "key": "encounter-rates-in-safari-zones",
-   "label": "Encounter rates in Safari Zones",
-   "unit": "%",
-   "max": 6.0,
-   "capSource": "confirmed in game"
+   "max": 17.0,
+   "capSource": "sum of all nodes"
   },
   {
    "key": "encounter-rates-in-completed-regions",
@@ -6213,18 +6838,32 @@
    "capSource": "sum of all nodes"
   },
   {
+   "key": "encounter-rates-in-safari-zones",
+   "label": "Encounter rates in Safari Zones",
+   "unit": "%",
+   "max": 8.0,
+   "capSource": "sum of all nodes"
+  },
+  {
    "key": "encounter-rates-while-fishing",
    "label": "Encounter rates while fishing",
    "unit": "%",
-   "max": 8.0,
-   "capSource": "confirmed in game"
+   "max": 10.0,
+   "capSource": "sum of all nodes"
+  },
+  {
+   "key": "evolution-stone-drop-chance",
+   "label": "Evolution stone drop chance",
+   "unit": "%",
+   "max": 50.0,
+   "capSource": "sum of all nodes"
   },
   {
    "key": "exp-share-holders-share-50-56-75-81-enhanced",
    "label": "Exp Share holders' share (50% -> 56%, 75% -> 81% enhanced)",
    "unit": "pts",
-   "max": 6.0,
-   "capSource": "confirmed in game"
+   "max": 8.0,
+   "capSource": "sum of all nodes"
   },
   {
    "key": "extra-evs-per-knockout",
@@ -6238,7 +6877,14 @@
    "label": "Extra world boss loot roll chance",
    "unit": "%",
    "max": 10.0,
-   "capSource": "confirmed in game"
+   "capSource": "confirmed in game (1.0.52), unchanged"
+  },
+  {
+   "key": "feather-drop-chance",
+   "label": "Feather drop chance",
+   "unit": "%",
+   "max": 100.0,
+   "capSource": "sum of all nodes"
   },
   {
    "key": "feeding-frenzy-cooldown-reduction",
@@ -6251,70 +6897,70 @@
    "key": "ferry-fares-reduction",
    "label": "Ferry fares (reduction)",
    "unit": "%",
-   "max": 50.0,
-   "capSource": "confirmed in game"
+   "max": 60.0,
+   "capSource": "sum of all nodes"
   },
   {
    "key": "fishing-exp",
    "label": "Fishing exp",
    "unit": "%",
-   "max": 30.0,
-   "capSource": "confirmed in game"
+   "max": 33.0,
+   "capSource": "sum of all nodes"
   },
   {
    "key": "fly-cooldown-reduction",
    "label": "Fly cooldown (reduction)",
    "unit": "%",
-   "max": 35.0,
+   "max": 65.0,
    "capSource": "sum of all nodes"
   },
   {
    "key": "gem-sell-price",
    "label": "Gem sell price",
    "unit": "%",
-   "max": 4.0,
-   "capSource": "confirmed in game"
+   "max": 6.0,
+   "capSource": "sum of all nodes"
   },
   {
    "key": "gender-change-and-storage-box-prices-reduction",
    "label": "Gender change and storage box prices (reduction)",
    "unit": "%",
    "max": 10.0,
-   "capSource": "confirmed in game"
+   "capSource": "confirmed in game (1.0.52), unchanged"
   },
   {
    "key": "group-battle-chance-hunter-s-horn",
    "label": "Group battle chance (Hunter's Horn)",
    "unit": "%",
    "max": 100.0,
-   "capSource": "confirmed in game"
+   "capSource": "confirmed in game (1.0.52), unchanged"
   },
   {
    "key": "gym-leader-and-elite-four-rematch-time-reduction",
    "label": "Gym leader and Elite Four rematch time (reduction)",
    "unit": "%",
    "max": 20.0,
-   "capSource": "confirmed in game"
+   "capSource": "confirmed in game (1.0.52), unchanged"
   },
   {
    "key": "hidden-ability-chance-30-base",
    "label": "Hidden ability chance (30% base)",
    "unit": "%",
-   "max": 5.0,
-   "capSource": "confirmed in game"
+   "max": 7.0,
+   "capSource": "sum of all nodes"
   },
   {
    "key": "honey-and-shiny-lure-duration",
    "label": "Honey and Shiny Lure duration",
    "unit": "min",
    "max": 15.0,
-   "capSource": "confirmed in game"
+   "capSource": "confirmed in game (1.0.52), unchanged"
   },
   {
    "key": "hunter-tokens-from-contracts",
    "label": "Hunter Tokens from contracts",
    "unit": "%",
-   "max": 15.0,
+   "max": 17.0,
    "capSource": "sum of all nodes"
   },
   {
@@ -6322,48 +6968,62 @@
    "label": "Hunting exp",
    "unit": "%",
    "max": 30.0,
-   "capSource": "confirmed in game"
+   "capSource": "confirmed in game (1.0.52), unchanged"
+  },
+  {
+   "key": "legendary-token-gain",
+   "label": "Legendary token gain",
+   "unit": "%",
+   "max": 50.0,
+   "capSource": "sum of all nodes"
   },
   {
    "key": "minimum-iv-on-caught-pokemon",
    "label": "Minimum IV on caught Pokemon",
    "unit": "",
    "max": 2.0,
-   "capSource": "confirmed in game"
+   "capSource": "confirmed in game (1.0.52), unchanged"
   },
   {
    "key": "mining-exp",
    "label": "Mining exp",
    "unit": "%",
-   "max": 30.0,
-   "capSource": "confirmed in game"
+   "max": 33.0,
+   "capSource": "sum of all nodes"
   },
   {
    "key": "money-and-pokemon-exp-from-gym-leaders-and-elite-four",
    "label": "Money and Pokemon exp from gym leaders and Elite Four",
    "unit": "%",
    "max": 50.0,
-   "capSource": "confirmed in game"
+   "capSource": "confirmed in game (1.0.52), unchanged"
+  },
+  {
+   "key": "money-from-gym-leaders-and-elite-four",
+   "label": "Money from gym leaders and Elite Four",
+   "unit": "%",
+   "max": 25.0,
+   "capSource": "sum of all nodes"
   },
   {
    "key": "money-from-trainer-battles",
    "label": "Money from trainer battles",
    "unit": "%",
-   "max": 20.0,
-   "capSource": "confirmed in game"
+   "max": null,
+   "capSource": "keystones only (no cap)"
   },
   {
    "key": "money-from-wild-battles",
    "label": "Money from wild battles",
    "unit": "%",
-   "max": 15.0,
-   "capSource": "confirmed in game"
+   "max": 16.0,
+   "capSource": "sum of all nodes"
   },
   {
    "key": "money-from-wild-battles-on-completed-maps",
    "label": "Money from wild battles on completed maps",
    "unit": "%",
-   "max": 12.0,
+   "max": 6.0,
    "capSource": "sum of all nodes"
   },
   {
@@ -6378,14 +7038,14 @@
    "label": "Pay Day duration",
    "unit": "min",
    "max": 5.0,
-   "capSource": "confirmed in game"
+   "capSource": "confirmed in game (1.0.52), unchanged"
   },
   {
    "key": "pickaxe-double-gem-chance",
    "label": "Pickaxe double gem chance",
    "unit": "%",
    "max": 6.0,
-   "capSource": "confirmed in game"
+   "capSource": "confirmed in game (1.0.52), unchanged"
   },
   {
    "key": "picnic-cooldown-reduction",
@@ -6398,15 +7058,22 @@
    "key": "pokemart-prices-reduction",
    "label": "Pokemart prices (reduction)",
    "unit": "%",
-   "max": 10.0,
-   "capSource": "confirmed in game"
+   "max": 13.0,
+   "capSource": "sum of all nodes"
   },
   {
    "key": "pokemon-exp",
    "label": "Pokemon exp",
    "unit": "%",
    "max": 15.0,
-   "capSource": "confirmed in game"
+   "capSource": "confirmed in game (1.0.52), unchanged"
+  },
+  {
+   "key": "pokemon-exp-and-money-from-elites",
+   "label": "Pokemon exp and money from elites",
+   "unit": "%",
+   "max": 10.0,
+   "capSource": "sum of all nodes"
   },
   {
    "key": "pokemon-exp-from-fished-pokemon",
@@ -6426,8 +7093,8 @@
    "key": "regroup-cooldown-reduction",
    "label": "Regroup cooldown (reduction)",
    "unit": "%",
-   "max": 50.0,
-   "capSource": "confirmed in game"
+   "max": 80.0,
+   "capSource": "sum of all nodes"
   },
   {
    "key": "rematch-call-cooldown-reduction",
@@ -6444,11 +7111,18 @@
    "capSource": "sum of all nodes"
   },
   {
-   "key": "shiny-chance-on-wild-pokemon",
-   "label": "Shiny chance on wild Pokemon",
+   "key": "shiny-chance-on-shop-pokemon",
+   "label": "Shiny chance on shop Pokemon",
    "unit": "%",
    "max": 20.0,
-   "capSource": "confirmed in game"
+   "capSource": "sum of all nodes"
+  },
+  {
+   "key": "shiny-chance-on-wild-pokemon",
+   "label": "Shiny chance on wild and shop Pokemon",
+   "unit": "%",
+   "max": 20.0,
+   "capSource": "confirmed in game (1.0.52), unchanged"
   },
   {
    "key": "sweet-scent-cooldown-reduction",
@@ -6462,57 +7136,64 @@
    "label": "Sweet Scent duration",
    "unit": "min",
    "max": 5.0,
-   "capSource": "confirmed in game"
+   "capSource": "confirmed in game (1.0.52), unchanged"
   },
   {
    "key": "synchronize-chance",
    "label": "Synchronize chance",
    "unit": "%",
    "max": 10.0,
-   "capSource": "confirmed in game"
+   "capSource": "confirmed in game (1.0.52), unchanged"
   },
   {
    "key": "time-between-mining-swings-reduction",
    "label": "Time between mining swings (reduction)",
    "unit": "%",
    "max": 15.0,
-   "capSource": "confirmed in game"
+   "capSource": "confirmed in game (1.0.52), unchanged"
+  },
+  {
+   "key": "tm-drop-chance",
+   "label": "TM drop chance",
+   "unit": "%",
+   "max": 50.0,
+   "capSource": "sum of all nodes"
   },
   {
    "key": "world-boss-money",
    "label": "World boss money",
    "unit": "%",
    "max": 20.0,
-   "capSource": "confirmed in game"
+   "capSource": "confirmed in game (1.0.52), unchanged"
   }
  ],
  "exclusiveGroups": [
   [
-   "fortune-34",
+   "explorer-12",
    "fortune-33",
-   "explorer-12"
+   "fortune-34"
+  ],
+  [
+   "explorer-14",
+   "explorer-16",
+   "explorer-18"
+  ],
+  [
+   "seeker-46",
+   "seeker-47",
+   "seeker-49"
+  ],
+  [
+   "collector-13",
+   "collector-19"
+  ],
+  [
+   "collector-13",
+   "collector-26"
   ],
   [
    "prospector-23",
    "prospector-24"
-  ],
-  [
-   "collector-19",
-   "collector-13"
-  ],
-  [
-   "explorer-16",
-   "explorer-18",
-   "explorer-14"
-  ],
-  [
-   "battler-14",
-   "battler-15"
-  ],
-  [
-   "seeker-47",
-   "seeker-46",
-   "seeker-49"
   ]
  ]
 }
